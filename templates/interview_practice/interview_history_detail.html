@@ -1,0 +1,318 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Interview Details - CareerPrism</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+:root{
+    --primary:#6c5ce7;
+    --secondary:#a29bfe;
+    --bg:#0f0c20;
+    --card:rgba(255,255,255,.04);
+    --border:rgba(255,255,255,.08);
+    --text:#fff;
+    --muted:#9d9bb2;
+    --success:#00b894;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f0c20,#18122f);
+    color:white;
+    min-height:100vh;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.page-title{
+
+    text-align:center;
+    margin-bottom:40px;
+
+}
+
+.page-title h1{
+
+    font-size:34px;
+    margin-bottom:10px;
+
+}
+
+.page-title p{
+
+    color:var(--muted);
+
+}
+
+.summary{
+
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+    margin-bottom:40px;
+
+}
+
+.summary-card{
+
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    backdrop-filter:blur(15px);
+
+}
+
+.summary-card h2{
+
+    color:var(--secondary);
+    margin-bottom:8px;
+    font-size:16px;
+
+}
+
+.summary-card span{
+
+    font-size:22px;
+    font-weight:bold;
+
+}
+
+.answer-card{
+
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    backdrop-filter:blur(15px);
+
+}
+
+.answer-card h3{
+
+    color:var(--secondary);
+    margin-bottom:15px;
+
+}
+
+.section{
+
+    margin-top:18px;
+
+}
+
+.section-title{
+
+    font-weight:600;
+    margin-bottom:8px;
+    color:#ddd;
+
+}
+
+.answer{
+
+    line-height:1.7;
+
+}
+
+.feedback{
+
+    color:#dcdcdc;
+
+}
+
+.score{
+
+    display:inline-block;
+    margin-top:15px;
+    background:rgba(0,184,148,.15);
+    color:var(--success);
+    padding:8px 18px;
+    border-radius:25px;
+    font-weight:600;
+
+}
+
+.back-btn{
+
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 28px;
+    border-radius:30px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    color:white;
+    text-decoration:none;
+
+}
+
+@media(max-width:900px){
+
+.summary{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:600px){
+
+.summary{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="page-title">
+
+<h1>Interview Details</h1>
+
+<p>
+{{ session.role }}
+•
+{{ session.company }}
+•
+{{ session.difficulty }}
+</p>
+
+</div>
+
+<div class="summary">
+
+<div class="summary-card">
+<h2>Role</h2>
+<span>{{ session.role }}</span>
+</div>
+<div class="summary-card">
+<h2>Company</h2>
+<span>{{ session.company }}</span>
+</div>
+<div class="summary-card">
+<h2>Difficulty</h2>
+<span>{{ session.difficulty }}</span>
+</div>
+
+<div class="summary-card">
+<h2>Questions</h2>
+<span>{{ answers.count }}</span>
+</div>
+
+<div class="summary-card">
+<h2>Average Score</h2>
+<span>{{ session.final_score }}/10</span>
+</div>
+
+</div>
+
+{% for answer in answers %}
+
+<div class="answer-card">
+
+<h3>
+Question {{ forloop.counter }}
+</h3>
+
+<div class="section">
+
+<div class="section-title">
+
+Question
+
+</div>
+
+<div>
+
+{{ answer.question }}
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="section-title">
+
+Your Answer
+
+</div>
+
+<div class="answer">
+
+{{ answer.answer }}
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="section-title">
+
+AI Feedback
+
+</div>
+
+<div class="feedback">
+
+{{ answer.feedback }}
+
+</div>
+
+</div>
+
+<div class="score">
+
+Score :
+{{ answer.score }}/10
+
+</div>
+
+</div>
+
+{% endfor %}
+
+<a href="{% url 'interview_history' %}" class="back-btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Interview History
+
+</a>
+
+</div>
+
+</body>
+</html>

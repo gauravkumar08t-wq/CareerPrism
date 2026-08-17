@@ -1,0 +1,975 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Analysis - CareerPrism</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --primary-color:#6c5ce7;
+            --secondary-color:#a29bfe;
+            --bg-gradient:linear-gradient(135deg,#0f0c20 0%,#15102a 100%);
+            --glass-bg:rgba(255,255,255,.03);
+            --glass-active:rgba(255,255,255,.08);
+            --text-color:#fff;
+            --text-muted:#8b8a9f;
+            --border-color:rgba(255,255,255,.1);
+            --success:#00b894;
+            --warning:#fdcb6e;
+            --input-bg:rgba(0,0,0,.4);
+            --neon-glow:
+                0 0 15px rgba(162,155,254,.6),
+                0 0 30px rgba(108,92,231,.4);
+            --box-glowing:
+                0 8px 32px rgba(108,92,231,.3);
+            }
+        /* ==========================================================
+                GLOBAL
+            ========================================================== */    
+        *{ margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif;}
+        body{ min-height:100vh; overflow-x:hidden; color:var(--text-color); background:var(--bg-gradient);}
+
+        /* ==========================================================
+        BACKGROUND SHAPES
+        ========================================================== */
+
+        .bg-shapes{ position:fixed; inset:0; z-index:-1; }
+        .shape{ position:absolute; border-radius:50%; filter:blur(100px); animation:float 8s ease-in-out infinite; }
+        .c1{ width:400px; height:400px; top:-100px; left:-100px; opacity:.15; background:var(--primary-color);}
+        .c2{ width:500px; height:500px; right:-100px; bottom:-150px; opacity:.10; background:var(--secondary-color);}
+
+        @keyframes float{ 0%,100%{ transform:translateY(0) scale(1);} 50%{ transform:translateY(-30px) scale(1.05);}} 
+
+        /* ==========================================================
+        NAVIGATION
+        ========================================================== */
+
+        nav{ position:fixed; top:0; left:0; width:100%; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:15px 40px;  background:rgba(15,12,32,.95); border-bottom:1px solid var(--border-color); backdrop-filter:blur(10px);}
+        .logo{ display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-size:20px; font-weight:700;}
+        .nav-links{ display:flex; gap:25px; list-style:none;}
+        .nav-links a{ color:var(--text-muted); text-decoration:none; font-size:14px; transition:.3s;}
+        .nav-links a:hover,
+        .nav-links a.active{ color:var(--secondary-color); text-shadow:0 0 8px rgba(162,155,254,.5);}
+
+        /* ==========================================================
+        MAIN CONTAINER
+        ========================================================== */
+
+        .main{max-width:1050px; margin:auto; padding:120px 20px 40px;}
+        .analysis-container{ max-width:900px;margin:auto;}
+
+        /* ==========================================================
+        PAGE HEADER
+        ========================================================== */
+
+        .page-header{text-align:center; margin-bottom:50px;}
+        .page-icon{ width:70px; height:70px;margin:0 auto 15px; display:flex;justify-content:center; align-items:center;border-radius:22px;background:linear-gradient( 135deg, var(--primary-color), var(--secondary-color) ); 
+            box-shadow:var(--box-glowing);}
+
+        .page-icon i{ font-size:30px; color:#fff; 
+            text-shadow:
+                0 0 10px rgba(255,255,255,.8),
+                0 0 20px rgba(162,155,254,.8);}
+        .page-header h1{ margin-bottom:8px;font-size:34px;font-weight:700;letter-spacing:-.5px;}
+        .page-header p{color:var(--text-muted);font-size:15px;}
+
+        /* ==========================================================
+        TOP TABS
+        ========================================================== */
+
+        .tabs-nav{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:40px;}
+        .tab-link{ padding:10px 22px; border:1px solid var(--border-color); border-radius:30px; text-decoration:none;color:var(--text-muted);background:var(--glass-bg);font-size:13px;transition:.3s;}
+        .tab-link:hover,
+        .tab-link.active{
+            color:#fff;
+            background:var(--primary-color);
+            border-color:var(--primary-color);
+            box-shadow:0 4px 12px rgba(108,92,231,.3);}
+
+        /* ===========================
+        Progress Bar
+        =========================== */
+
+        .progress-wrapper{ position:sticky; top:80px; z-index:50; display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;padding:20px; background:rgba(21,16,42,.95); backdrop-filter:blur(15px); border:1px solid rgba(255,255,255,.08); border-radius:20px;}
+        .progress-step{ display:flex;flex-direction:column;align-items:center;gap:10px;}
+        .circle{ width:42px; height:42px; display:flex; justify-content:center; align-items:center; border-radius:50%; color:#fff; font-weight:600; background:#2a2642; border:2px solid rgba(255,255,255,.15); transition:.3s;}
+        .progress-step span{ font-size:13px;color:#b5b5c3;transition:.3s;}
+
+        /* Current step */
+        .progress-step.current .circle{ border-color:var(--primary-color); box-shadow:0 0 15px rgba(108,92,231,.45);}
+        .progress-step.current span{ color:#fff; font-weight:600;}
+
+        /* Completed step */
+        .progress-step.completed .circle{ background:var(--primary-color); border-color:var(--primary-color); box-shadow:0 0 18px rgba(108,92,231,.6);}
+        .progress-step.completed span{ color:#fff;font-weight:600;}
+        .line{ flex:1; height:2px; margin:0 10px; background:rgba(255,255,255,.1); transition:.3s;}
+
+        /* Line after completed step */
+        .progress-step.completed + .line{ background:var(--primary-color);}
+
+        /* ==========================================================
+        PANEL CARD
+        ========================================================== */
+
+        .panel-card{ position:relative;overflow:visible;padding:25px; border-radius:24px;background:var(--glass-bg);border:1px solid var(--border-color);backdrop-filter:blur(20px);}
+        .panel-card h2{display:flex;align-items:center;gap:10px; margin-bottom:20px; padding-bottom:12px; font-size:18px; font-weight:600; border-bottom:1px solid var(--border-color);}
+        .panel-card h2 i{ color:var(--secondary-color); text-shadow:var(--neon-glow);}
+
+        /* ==========================================================
+        ANALYSIS SECTIONS
+        ========================================================== */
+
+        .analysis-section{position:relative;z-index:1;overflow:visible;margin-bottom:30px;padding:30px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px);transition:.3s;}
+
+        .analysis-section:hover{z-index:5;border-color:var(--primary-color);transform:translateY(-2px);}
+        .section-title{display:flex;align-items:center;gap:12px;margin-bottom:25px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.08);}
+        .section-title i{ width:45px; height:45px; display:flex; justify-content:center; align-items:center; border-radius:12px; color:#fff;
+            background:linear-gradient( 135deg, var(--primary-color), var(--secondary-color));}
+        .section-title h3{font-size:20px; font-weight:600;}
+        .section-title p{  color:var(--text-muted); font-size:13px;}
+
+        /* ==========================================================
+        FORM LAYOUT
+        ========================================================== */
+
+        .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+        .form-group{ display:flex; flex-direction:column; gap:8px; margin-bottom:20px;}
+        .form-group.full{ grid-column:span 2;}
+
+        /* ==========================================================
+        LABELS
+        ========================================================== */
+
+        label{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);}
+        .field-example{ margin-top:8px; font-size:12px; line-height:1.6; color:var(--text-muted);}
+        .field-helper{ font-size:13px; line-height:1.5; color:var(--text-muted);}
+
+        /* ==========================================================
+        INPUTS
+        ========================================================== */
+
+        input[type="text"],select,
+        textarea{width:100%;padding:12px 14px;border-radius:12px;outline:none;color:#fff;font-size:14px;background:var(--input-bg);border:1px solid var(--border-color);transition:.3s;}
+        input[type="text"]:focus,select:focus,textarea:focus{background:rgba(0,0,0,.6);border-color:var(--secondary-color);box-shadow:0 0 10px rgba(162,155,254,.15);}
+        textarea{ resize:none; min-height:80px;}
+        .about-textarea{ min-height:220px; resize:vertical; line-height:1.7;}
+        select option{ background:#15102a; color:#fff;}
+
+        /* ==========================================================
+        TAG INPUTS
+        ========================================================== */
+
+        .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+        .skill-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;font-size:13px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--border-color);transition:.25s;}
+        .skill-tag:hover{background:var(--glass-active);border-color:var(--secondary-color);}
+        .skill-tag i{ cursor:pointer; font-size:11px; color:var(--text-muted); transition:.25s;}
+        .skill-tag i:hover{color:#ff7675;}
+
+        /* ==========================================================
+        SELECT BUTTON
+        ========================================================== */
+
+        .select-btn{ display:flex; justify-content:space-between; align-items:center; padding:12px 15px; cursor:pointer; color:#fff; border-radius:12px; background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);transition:.3s;}
+        .select-btn:hover{ border-color:var(--secondary-color);}
+
+        /* ==========================================================
+        DROPDOWN
+        ========================================================== */
+
+        .dropdown-list{position:absolute; margin-top:8px; top:100%; left:0; width:100%; display:none; background:#15102a; border:1px solid rgba(255,255,255,.1);border-radius:12px;max-height:250px;overflow-y:auto;z-index:100;}
+        .dropdown-list label{ display:flex; align-items:center; gap:10px; padding:10px; cursor:pointer; border-radius:8px; font-size:14px; text-transform:none; letter-spacing:0; color:#fff;}
+        .dropdown-list label:hover{  background:rgba(255,255,255,.05);}
+        .dropdown-list input{ width:16px; height:16px; accent-color:var(--primary-color);}
+
+        /* ==========================================================
+        BUTTONS
+        ========================================================== */
+
+        .btn{ width:100%; padding:14px; border:none; border-radius:14px; cursor:pointer;color:#fff;font-size:15px;font-weight:600;background:linear-gradient( 90deg,  var(--primary-color),  var(--secondary-color));box-shadow:0 4px 15px rgba(108,92,231,.2);transition:.3s;}
+        .btn:hover{ opacity:.95; transform:translateY(-2px); box-shadow:0 6px 20px rgba(108,92,231,.4);}
+        .back-btn{  display:block; margin-top:40px; text-align:center; color:var(--secondary-color); text-decoration:none; font-size:14px;transition:.3s;}
+        .back-btn:hover{ opacity:.85;text-shadow:0 0 5px var(--secondary-color);}
+
+        /* ==========================================================
+        INPUTS
+        ========================================================== */
+
+        input[type="text"],
+        select,
+        textarea{width:100%; padding:12px 14px; border-radius:12px; outline:none; color:#fff; font-size:14px; background:var(--input-bg); border:1px solid var(--border-color); transition:.3s;}
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus{ background:rgba(0,0,0,.6);border-color: var(--secondary-color); box-shadow:0 0 10px rgba(162,155,254,.15);}
+        textarea{resize:none;min-height:80px;}
+        .about-textarea{ min-height:220px; resize:vertical; line-height:1.7;}
+        select option{background:#15102a;color:#fff;}
+
+        /* =======================================================
+        MULTI SELECT
+        ========================================================== */
+
+        .multi-select{ position:relative; width:100%;}
+
+        /* ==========================================================
+        SELECT BUTTON
+        ========================================================== */
+
+        .select-btn{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;cursor:pointer;color:#fff;border-radius:12px;background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.1); transition:.3s;}
+        .select-btn:hover{ border-color:var(--secondary-color);}
+
+        /* ==========================================================
+        BUTTONS
+        ========================================================== */
+
+        .btn{width:100%;padding:14px;border:none;border-radius:14px;cursor:pointer;color:#fff;font-size:15px;font-weight:600;background:linear-gradient( 90deg,var(--primary-color),var(--secondary-color) ); box-shadow:0 4px 15px rgba(108,92,231,.2);transition:.3s;}
+
+        .btn:hover{opacity:.95;transform:translateY(-2px);box-shadow:0 6px 20px rgba(108,92,231,.4);}
+        #loadingScreen{display:none;text-align:center;padding:100px 30px;}
+        .loader{ width:70px; height:70px; margin:auto; border:6px solid rgba(255,255,255,.15); border-top:6px solid var(--primary-color); border-radius:50%; animation:spin 1s linear infinite;}
+
+        @keyframes spin{
+            to{
+                transform:rotate(360deg);
+            }
+        }
+
+        /* ==========================================
+        AI RESULT SECTION
+        ========================================== */
+
+        .results-column{ margin-top:40px;}
+        .result-item{ background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(20px); border-radius:24px; padding:30px; margin-bottom:35px; transition:.35s;}
+        .result-item:hover{ transform:translateY(-5px); border-color:var(--primary-color); box-shadow:0 10px 35px rgba(108,92,231,.25);}
+
+        /* ==========================================
+        HEADER
+        ========================================== */
+
+        .result-main{display:flex;gap:18px;align-items:flex-start;}
+        .result-icon{ width:60px; height:60px; border-radius:18px; display:flex; justify-content:center; align-items:center;background:linear-gradient(135deg,var(--primary-color),var(--secondary-color));color:#fff;font-size:24px;flex-shrink:0;}
+        .result-text{flex:1;}
+        .result-text h3{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:28px;margin-bottom:12px;}
+        .result-text p{color:#d0d0d0;line-height:1.8;}
+
+        /* ==========================================
+        MATCH BADGE
+        ========================================== */
+
+        .match-score{background:linear-gradient(135deg,#00b894,#00cec9);color:white; padding:6px 16px;border-radius:30px;font-size:14px;font-weight:700;}
+
+        /* ==========================================
+        INFO BOXES
+        ========================================== */
+
+        .breakdown-box,
+        .why-box,
+        .career-overview{margin-top:25px;padding:22px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);}
+        .breakdown-title{ display:flex; align-items:center; gap:10px; margin-bottom:15px; font-weight:700; font-size:17px;}
+        .breakdown-title i{ color:var(--secondary-color);}
+
+        /* ==========================================
+        TAGS
+        ========================================== */
+
+        .gap-tags-container{display:flex;flex-wrap:wrap;gap:10px;}
+        .good-tag{ padding:9px 14px; border-radius:30px; background:rgba(0,184,148,.18); border:1px solid rgba(0,184,148,.4); color:#55efc4; font-size:13px;}
+        .gap-tag{padding:9px 14px;border-radius:30px;background:rgba(253,203,110,.12);border:1px solid rgba(253,203,110,.35);color:#ffeaa7;font-size:13px;}
+
+        /* ==========================================
+        STATS
+        ========================================== */
+
+        .career-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px;}
+        .stat-card{ background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:14px; text-align:center; transition:.3s;}
+        .stat-card:hover{ border-color:#6c5ce7; transform:translateY(-3px);}
+        .stat-card i{color:#a29bfe;font-size:18px;margin-bottom:8px;}
+        .stat-card h4{font-size:12px;color:#9c9ab3;margin-bottom:6px;font-weight:500;}
+        .stat-card span{ font-size:14px; color:#fff; font-weight:600;
+        }
+        /* ==========================================
+        OVERVIEW
+        ========================================== */
+
+        .career-overview{ margin-top:18px; padding:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:12px;}
+        .career-overview p{ color:#c8c8d4; font-size:13px; line-height:1.7; margin-top:8px;}
+        /* ==========================================
+        ACTION BUTTON
+        ========================================== */
+
+        .action-row{margin-top:30px;display:flex;justify-content:flex-end;}
+        .action-link{ flex:1; display:flex; justify-content:center; align-items:center; gap:8px; padding:10px; background:rgba(108,92,231,.12); border:1px solid rgba(108,92,231,.3);border-radius:10px;color:#a29bfe;text-decoration:none;font-size:13px;font-weight:600;transition:.3s;}
+        .action-link:hover{background:#6c5ce7; color:white;}
+        .logo-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.logo-text span {
+    background: linear-gradient(90deg, var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.ai-error {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 20px;
+    margin-bottom: 25px;
+
+    background: rgba(255, 107, 107, 0.08);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: 14px;
+
+    color: #ff8585;
+}
+
+.ai-error i {
+    font-size: 24px;
+}
+
+.ai-error strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.ai-error p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+    </style>
+</head>
+<body>
+    <div class="bg-shapes"><div class="shape c1"></div><div class="shape c2"></div></div>
+    <nav>
+        <a href="{% url 'index2' %}" class="logo">
+    <img src="{% static 'image/logo.png' %}" alt="logo" width="50">
+    <h2 class="logo-text">Career<span>Prism</span></h2>
+</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'career_analysis' %}" class="active">Career Analysis</a></li>
+            <li><a href="{% url 'roadmap_generator' %}">Roadmap Generator</a></li>
+            <li><a href="{% url 'portfolio_builder' %}">Portfolio Builder</a></li>
+            <li><a href="{% url 'interview_practice' %}">Interview Practice</a></li>
+        </ul>
+    </nav>
+    
+    <main class="main">
+        <div class="page-header">
+            <div class="page-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+            <h1>Career Analysis</h1>
+            <p>Tell us about your education, skills, interests, and goals. Our AI will analyze your profile and recommend the careers that best match you.</p>
+        </div>
+        <div class="tabs-nav">
+            <a href="{% url 'career_analysis' %}" class="tab-link active">Career Analysis</a>
+            <a href="{% url 'roadmap_generator' %}" class="tab-link">Roadmap</a>
+            <a href="{% url 'portfolio_builder' %}" class="tab-link">Portfolio</a>
+            <a href="{% url 'interview_practice' %}" class="tab-link">Interview</a>
+        </div>
+        <div class="analysis-container">
+            {% if not recommendations %}
+            <div class="progress-wrapper">
+                <div class="progress-step" id="progress1">
+                    <div class="circle">1</div>
+                    <span>Basic</span>
+                </div>
+                <div class="line"></div>
+                <div class="progress-step" id="progress2">
+                    <div class="circle">2</div>
+                    <span>Skills</span>
+                </div>
+                <div class="line"></div>
+                <div class="progress-step" id="progress3">
+                    <div class="circle">3</div>
+                    <span>Interest</span>
+                </div>
+                <div class="line"></div>
+                <div class="progress-step" id="progress4">
+                    <div class="circle">4</div>
+                    <span>Career</span>
+                </div>
+                <div class="line"></div>
+                <div class="progress-step" id="progress5">
+                    <div class="circle">5</div>
+                    <span>About</span>
+                </div>
+            </div>
+            <div class="panel-card">
+                <h2><i class="fa-solid fa-id-card"></i> Profile Parameters</h2>
+                <div id="analysisForm">
+                    <form action="{% url 'career_analysis' %}" method="POST">
+                        {% csrf_token %}            
+                        <section class="analysis-section" id="step1">
+                            <div class="section-title"><i class="fa-solid fa-user"></i>
+                                <div>
+                                    <h3>Basic Profile</h3>
+                                    <p>Tell us about your education</p>
+                                </div>
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="education">Education</label>
+                                    <select id="education" name="education_level" required>
+                                        <option value="" selected disabled>Select Education</option>
+                                        <option value="10th">Primary education (10th)</option>
+                                        <option value="12th">Secondary education (12th science)</option>
+                                        <option value="diploma">Diploma (Computer Science / IT)</option>
+                                        <option value="BCA">BCA</option>
+                                        <option value="BSc_CS">B.Sc Computer Science</option>
+                                        <option value="BSc_IT">B.Sc Information Technology</option>
+                                        <option value="BTech_CSE">B.Tech Computer Science</option>
+                                        <option value="BTech_IT">B.Tech Information Technology</option>
+                                        <option value="BTech_AI">B.Tech AI & Data Science</option>
+                                        <option value="BTech_Cyber">B.Tech Cyber Security</option>
+                                        <option value="BTech_DS">B.Tech Data Science</option>
+                                        <option value="MCA">MCA</option>
+                                        <option value="MSc_CS">M.Sc Computer Science</option>
+                                        <option value="MBA_IT">MBA (IT)</option>
+                                    </select>
+                                </div>
+                            
+                                <div class="form-group">
+                                    <label for="experience">Current Experience</label>
+                                    <select id="experience" name="experience_level" required>
+                                        <option value="" selected disabled>Select Experience</option>
+                                        <option value="student">Student / Academic Track</option>
+                                        <option value="entry">Entry-Level Track (0-2 Yrs)</option>
+                                        <option value="mid">Mid-Level Track (3-5 Yrs)</option>
+                                        <option value="senior">Senior Strategic / Management (6+ Yrs)</option>
+                                    </select>
+                                </div>
+                            
+                                <div class="form-group">
+                                    <label for="studies">Higher Studies</label>
+                                    <select id="studies" name="studies">
+                                        <option value="" selected disabled>Choose if further studies</option>
+                                        <option value="yes">Yes</option>
+                                        <option value="no">No </option>
+                                        <option value="maybe" >Maybe</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="analysis-section"id="step2">
+                            <div class="section-title"><i class="fa-solid fa-brain"></i>
+                                <div>
+                                    <h3>Skills & Knowledge</h3>
+                                    <p>Your technical background</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="skill-box">Add Active Skills</label>
+                                <input type="text"  id="skill-box" placeholder="Type skill and press enter... like Python, SQL">
+                                <input type="hidden" name="skills" id="skills-hidden">
+                                <div class="skill-list" id="skill-list"></div>
+                            </div> 
+
+                            <div class="form-group">
+                                <label >Favorite subjects</label>
+                                <input type="text"  id="subject-box" placeholder="Type Subject and press enter... like DBMS, Statistics">
+                                <input type="hidden" name="subjects" id="subject-hidden">
+                                <div class="skill-list" id="subject-list"></div>
+                            </div>
+                                        
+                            <div class="form-group">
+                                <label>Add Certificates(Optional)</label>
+                                <input type="text" id="certificate-box" placeholder="Type certificate and press enter... like AWS, Google">
+                                <input type="hidden" name="certificates" id="certificate-hidden">
+                                <div class="skill-list" id="certificate-list"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Projects You've Built</label>
+                                <input type="text" id="project-box" placeholder="Type project name and press enter">
+                                <input type="hidden" name="projects" id="project-hidden">
+                                <div class="skill-list" id="project-list"></div>
+                            </div>
+                        </section>
+                        
+                        <section class="analysis-section" id="step3">
+                            <div class="section-title"><i class="fa-solid fa-heart"></i>
+                                <div>
+                                    <h3>Interests</h3>
+                                    <p>Choose what excites you</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Career Priority</label>
+                                <div class="multi-select">
+                                    <div class="select-btn" onclick="togglePriorityDropdown(event)">
+                                        <span id="prioritySelectedText">Select Career Priorities</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </div>
+                                    <div class="dropdown-list" id="priorityDropdown">
+                                        <label><input type="checkbox" name="career_priority" value="High Salary">High Salary</label>
+                                        <label><input type="checkbox" name="career_priority" value="Work-Life Balance">Work-Life Balance</label>
+                                        <label><input type="checkbox" name="career_priority" value="Remote Job">Remote Job</label>
+                                        <label><input type="checkbox" name="career_priority" value="Job Security">Job Security</label>
+                                        <label><input type="checkbox" name="career_priority" value="Research & Innovation">Research & Innovation</label>
+                                        <label><input type="checkbox" name="career_priority" value="Startup & Entrepreneurship">Startup & Entrepreneurship</label>
+                                        <label><input type="checkbox" name="career_priority" value="Government Job">Government Job</label>
+                                        <label><input type="checkbox" name="career_priority" value="Leadership & Management">Leadership & Management</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Area of Interest</label>
+                                <div class="multi-select">
+                                    <div class="select-btn" onclick="toggleInterestDropdown(event)">
+                                        <span id="interestSelectedText">Select Areas of Interest</span><i class="fa-solid fa-chevron-down"></i>
+                                    </div>
+                                    <div class="dropdown-list" id="interestDropdown">
+                                        <label><input type="checkbox" name="interests" value="Artificial Intelligence"> Artificial Intelligence</label>
+                                        <label><input type="checkbox" name="interests" value="Machine Learning"> Machine Learning</label>
+                                        <label><input type="checkbox" name="interests" value="Web Development"> Web Development</label>
+                                        <label><input type="checkbox" name="interests" value="Full Stack Development"> Full Stack Development</label>
+                                        <label><input type="checkbox" name="interests" value="Frontend Development"> Frontend Development</label>
+                                        <label><input type="checkbox" name="interests" value="Backend Development"> Backend Development</label>
+                                        <label><input type="checkbox" name="interests" value="Data Science"> Data Science</label>
+                                        <label><input type="checkbox" name="interests" value="Data Analytics"> Data Analytics</label>
+                                        <label><input type="checkbox" name="interests" value="Cyber Security"> Cyber Security</label>
+                                        <label><input type="checkbox" name="interests" value="Cloud Computing"> Cloud Computing</label>
+                                        <label><input type="checkbox" name="interests" value="DevOps"> DevOps</label>
+                                        <label><input type="checkbox" name="interests" value="UI/UX Design"> UI/UX Design</label>
+                                        <label><input type="checkbox" name="interests" value="Mobile App Development"> Mobile App Development</label>
+                                        <label><input type="checkbox" name="interests" value="Game Development"> Game Development</label>
+                                        <label><input type="checkbox" name="interests" value="Blockchain"> Blockchain</label>
+                                        <label><input type="checkbox" name="interests" value="Internet of Things"> Internet of Things (IoT)</label>
+                                        <label><input type="checkbox" name="interests" value="Robotics"> Robotics</label>
+                                        <label><input type="checkbox" name="interests" value="Networking"> Networking</label>
+                                        <label><input type="checkbox" name="interests" value="Database Management"> Database Management</label>
+                                        <label><input type="checkbox" name="interests" value="Software Testing"> Software Testing / QA</label>
+                                        <label><input type="checkbox" name="interests" value="Embedded Systems"> Embedded Systems</label>
+                                        <label><input type="checkbox" name="interests" value="AR / VR"> AR / VR</label>
+                                        <label><input type="checkbox" name="interests" value="Product Management"> Product Management</label>
+                                        <label><input type="checkbox" name="interests" value="Digital Marketing"> Digital Marketing</label>
+                                        <label><input type="checkbox" name="interests" value="Business Analytics"> Business Analytics</label>
+                                        <label><input type="checkbox" name="interests" value="FinTech"> FinTech</label>
+                                        <label><input type="checkbox" name="interests" value="E-Commerce"> E-Commerce</label>
+                                    </div>
+                                </div>
+                            </div>
+                    
+                            <div class="form-group">
+                                <label>Personality Traits</label>
+                                <div class="multi-select">
+                                    <div class="select-btn" onclick="toggleDropdown(event)">
+                                        <span id="selectedText">Select Personality Traits</span><i class="fa-solid fa-chevron-down"></i>
+                                    </div>
+                                    <div class="dropdown-list" id="dropdownList">       
+                                        <label><input type="checkbox" name="personality_traits" value="Logical Thinker"> Logical Thinker</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Creative"> Creative</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Analytical"> Analytical</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Problem Solver"> Problem Solver</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Leadership"> Leadership</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Team Player"> Team Player</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Good Communicator"> Good Communicator</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Research Oriented"> Research Oriented</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Fast Learner"> Fast Learner</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Detail Oriented"> Detail Oriented</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Adaptable"> Adaptable</label>
+                                        <label><input type="checkbox" name="personality_traits" value="Decision Maker"> Decision Maker</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section class="analysis-section" id="step4">
+                            <div class="section-title"><i class="fa-solid fa-briefcase"></i>
+                                <div>
+                                    <h3>Career Preferences</h3>
+                                    <p>How would you like to work?</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="work_mode">Preferred work mode</label>
+                                <select id="work" name="work_mode">
+                                    <option value="" selected disabled>Select Work mode</option>
+                                    <option value="remote">Remote</option>
+                                    <option value="hybrid">Hybrid </option>
+                                    <option value="office" >Office</option>
+                                    <option value="no preference">No preference</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="salary">Preferred Company type</label>
+                                <select id="company" name="company">
+                                    <option value="" selected disabled>Select Company type</option>
+                                    <option value="startup">Startups</option>
+                                    <option value="product_based">Product Based </option>
+                                    <option value="service based">Service Based</option>
+                                    <option value="government">Government</option>
+                                    <option value="MNC">MNC</option>
+                                    <option value="no preference">No preference</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="location">Preferred location</label>
+                                <select id="location" name="location">
+                                    <option value="" selected disabled>Select location</option>
+                                    <option value="india">India</option>
+                                    <option value="abroad">Abroad </option>
+                                    <option value="no preference">No preference</option>
+                                </select>
+                            </div>
+
+                        </section>                    
+                        
+                        <section class="analysis-section" id="step5">
+                            <div class="section-title">
+                                <i class="fa-solid fa-pen"></i>
+                                <div>
+                                    <h3>About Yourself</h3>
+                                    <p>Tell AI about yourself</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="about">Tell Us About Yourself</label>
+                                <textarea id="about" name="about_yourself" class="about-textarea" required placeholder="Tell us about your interests, strengths, favorite technologies, and career goals..."></textarea>
+                                <small class="field-example">Example: I enjoy solving coding problems and building web applications. I like Python, Django, and Artificial Intelligence. My goal is to become a Software Engineer. I enjoy logical problem-solving and learning new technologies.</small> 
+                            </div>
+                        </section>
+                        <button type="submit" class="btn"><i class="fa-solid fa-chart-bar"></i> Analyze My Career Profile</button>
+                    </form>
+                </div>
+            </div>
+            {% if ai_error %}
+<div class="ai-error">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+
+    <div>
+        <strong>AI service temporarily unavailable</strong>
+        <p>{{ error_message }}</p>
+    </div>
+</div>
+{% endif %}
+            {% endif %}
+            
+            {% if recommendations %}
+            <div id="analysisResult">
+                <div class="results-column">
+                    {% for career in recommendations %}
+                    <div class="result-item">
+                        <div class="result-main">
+                            <div class="result-icon"><i class="fa-solid fa-briefcase"></i></div>
+                            <div class="result-text">
+                                <h3>{{ career.title }}
+                                    <span class="match-score">{{ career.match }}% Match</span>
+                                </h3>
+                                <p>{{ career.description }}</p>
+                            </div>
+                        </div>
+                        <!-- Why Recommended -->
+                        <div class="why-box">
+                            <div class="breakdown-title"><i class="fa-solid fa-circle-check"></i> Why Recommende</div>
+                                <div class="gap-tags-container">
+                                    {% for item in career.why %}
+                                    <span class="good-tag">✔ {{ item }}</span>
+                                    {% endfor %}         
+                                </div>
+                            </div>
+                           
+                            <!-- Missing Skills -->
+                            <div class="breakdown-box">
+                                <div class="breakdown-title"><i class="fa-solid fa-triangle-exclamation"></i>Skills to Improve</div>
+                                <div class="gap-tags-container">
+                                    {% for skill in career.missing_skills %}
+                                    <span class="gap-tag">{{ skill }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <!-- Stats -->
+                            <div class="career-stats">
+                                <div class="stat-card">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                    <h4>Average Salary</h4>
+                                    <span>{{ career.salary }}</span>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fa-solid fa-clock"></i>
+                                    <h4>Learning Time</h4>
+                                    <span>{{ career.learning_time }}</span>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fa-solid fa-chart-simple"></i>
+                                    <h4>Difficulty</h4>
+                                    <span>{{ career.difficulty }}</span>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                    <h4>Future Demand</h4>
+                                    <span>{{ career.future_demand }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Overview -->
+                            <div class="career-overview">
+                                <div class="breakdown-title">
+                                    <i class="fa-solid fa-book-open"></i>
+                                    Career Overview
+                                </div>
+                                <p>{{ career.overview }}</p>
+                            </div>
+                            <div class="action-row">
+                               <a href="{% url 'roadmap_generator' %}?target_role={{ career.title|urlencode }}&new=1"
+                               class="action-link"> <i class="fa-solid fa-road"></i> View Roadmap </a>
+                            </div>
+
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div id="loadingScreen">
+                    <div class="loader"></div>
+                    <h2>Analyzing your profile...</h2>
+                    <div class="loading-list">
+                        <p>✓ Reading Skills</p>
+                        <p>✓ Understanding Interests</p>
+                        <p>✓ Matching Careers</p>
+                        <p>✓ Generating Recommendations</p>
+                    </div>
+                </div>
+                <a href="{% url 'index2' %}" class="back-btn">← Back to Home</a>
+    </main>
+    
+    <script>
+        // =======================================
+        // Reusable Tag System (Skills, Certificates, Projects)
+         // =======================================
+        function createTagSystem(inputId, listId, hiddenId, duplicateMessage) {
+            const input = document.getElementById(inputId);
+            const list = document.getElementById(listId);
+            const hidden=document.getElementById(hiddenId);
+            function updateHidden(){
+                const tags=[...list.querySelectorAll(".skill-tag")].map(tag=>tag.childNodes[0].textContent.trim());
+                hidden.value=tags.join(",");}
+                
+                if (!input || !list) return;
+                input.addEventListener("keydown", function(e){
+                    if(e.key === "Enter"){
+                        e.preventDefault();
+                        const text = input.value.trim();
+                        if(text === "") return;
+                        // Check duplicate
+                        const exists = [...list.querySelectorAll(".skill-tag")]
+                        .some(tag =>
+                        tag.textContent.replace("×","").trim().toLowerCase() === text.toLowerCase());
+                        if(exists){
+                            alert(duplicateMessage);
+                            return;}
+                            const tag = document.createElement("span");
+                            tag.className = "skill-tag";
+                            tag.innerHTML = `${text}<i class="fa-solid fa-xmark"></i>`;
+                            tag.querySelector("i").addEventListener("click", function(){
+                                tag.remove();
+                                updateHidden();});
+                                list.appendChild(tag);
+                                updateHidden();
+                                input.value = "";
+                            }
+                        });
+                        
+                        // Existing tags removable
+                        list.querySelectorAll(".skill-tag i").forEach(icon => {
+                            icon.addEventListener("click", function(){
+                                this.parentElement.remove();
+                                updateHidden();
+                            });
+                        });
+                    }
+                    
+                    // Initialize Tag Sections
+                    createTagSystem("skill-box","skill-list","skills-hidden","Skill already added!");
+                    createTagSystem("certificate-box","certificate-list","certificate-hidden","Certificate already added!");
+                    createTagSystem("project-box","project-list","project-hidden","Project already added!");
+                    createTagSystem("subject-box","subject-list","subject-hidden","Subject already added!");
+
+                    // =======================================
+                    // Personality Traits Dropdown
+                    // =======================================
+                    const dropdown = document.getElementById("dropdownList");
+                    const selectedText = document.getElementById("selectedText");
+                    function toggleDropdown(event){
+                        event.stopPropagation();
+                        interestDropdown.style.display="none";
+                        priorityDropdown.style.display="none";
+                        dropdown.style.display = dropdown.style.display==="block" ? "none" : "block";
+                    }
+                    const checkboxes = dropdown.querySelectorAll("input");
+                    checkboxes.forEach(box=>{
+                        box.addEventListener("change",()=>{
+                            let selected=[];
+                            checkboxes.forEach(cb=>{
+                                if(cb.checked){
+                                    selected.push(cb.value);
+                                }
+                            });
+                            if(selected.length===0){
+                                selectedText.innerHTML="Select Personality Traits";
+                            }
+                            else if(selected.length<=2){
+                                selectedText.innerHTML=selected.join(", ");
+                            }
+                            else{
+                                selectedText.innerHTML=selected.length+" Traits Selected";
+                            }
+                        });
+                    });
+                    // =======================================
+                    // Career Priority Dropdown
+                    // =======================================
+                    const priorityDropdown = document.getElementById("priorityDropdown");
+                    const prioritySelectedText = document.getElementById("prioritySelectedText");
+                    function togglePriorityDropdown(event){
+                        event.stopPropagation();
+                        dropdown.style.display="none";
+                        interestDropdown.style.display="none";
+                        priorityDropdown.style.display =
+                        priorityDropdown.style.display==="block"
+                        ? "none"
+                        : "block";
+                    }
+                    const priorityBoxes = priorityDropdown.querySelectorAll("input");
+                    priorityBoxes.forEach(box => {
+                        box.addEventListener("change", () => {
+                            let selected = [];
+                            priorityBoxes.forEach(cb => {
+                                if(cb.checked){
+                                    selected.push(cb.value);
+                                }
+                            });
+                            if(selected.length === 0){
+                                prioritySelectedText.innerHTML = "Select Career Priorities";
+                            }
+                            else if(selected.length <= 2){
+                                prioritySelectedText.innerHTML = selected.join(", ");
+                            }
+                            else{
+                                prioritySelectedText.innerHTML = selected.length + " Priorities Selected";
+                            }
+                        });
+                    });
+                    
+                    // =======================================
+                    // Areas of Interest Dropdown
+                    // =======================================
+                    
+                    const interestDropdown = document.getElementById("interestDropdown");
+                    const interestSelectedText = document.getElementById("interestSelectedText");
+                    function toggleInterestDropdown(event){
+                        event.stopPropagation();
+                        dropdown.style.display="none";
+                        priorityDropdown.style.display="none";
+                        interestDropdown.style.display =
+                        interestDropdown.style.display==="block"
+                        ? "none"
+                        : "block";
+                    }
+                    const interestBoxes = interestDropdown.querySelectorAll("input");
+                    interestBoxes.forEach(box=>{
+                        box.addEventListener("change",()=>{
+                            let selected=[];
+                            interestBoxes.forEach(cb=>{
+                                if(cb.checked){
+                                    selected.push(cb.value);
+                                }
+                            });
+                            if(selected.length===0){
+                                interestSelectedText.innerHTML = "Select Areas of Interest";
+                            }
+                            else if(selected.length<=2){
+                                interestSelectedText.innerHTML = selected.join(", ");
+                            }
+                            else{
+                                interestSelectedText.innerHTML = selected.length + " Interests Selected";
+                            }
+                        });
+                    });
+
+                     // =======================================
+                    // Close Dropdowns when clicking outside
+                    // =======================================
+
+                    window.addEventListener("click", function(e){
+                        if(!e.target.closest(".multi-select")){
+                            if(dropdown){
+                                dropdown.style.display = "none";
+                            }
+                            if(interestDropdown){
+                                interestDropdown.style.display = "none"
+                            }
+                            if(priorityDropdown){
+                                priorityDropdown.style.display = "none";
+                            }
+                        }
+                    });
+                    const progressSteps = document.querySelectorAll(".progress-step");
+                    function updateProgress(current, completed){
+                        progressSteps.forEach((step,index)=>{
+                            step.classList.remove("current","completed");
+                            if(index < completed){
+                                step.classList.add("completed");
+                            }
+                            else if(index === current){
+                                step.classList.add("current");
+                            }
+                        });
+                    }
+                    // Initial state
+                    updateProgress(0,0);
+                    const form=document.querySelector("form");
+                    form.addEventListener("submit",function(e){
+                        e.preventDefault();
+                        document.getElementById("analysisForm").style.display="none";
+                        document.getElementById("loadingScreen").style.display="block";
+                        setTimeout(()=>{
+                            form.submit();
+                        },2500);
+                    });
+                    window.addEventListener("load", function () {
+                        const result = document.getElementById("analysisResult");
+                        if (result && result.querySelector(".result-item")) {
+                            document.getElementById("loadingScreen").style.display = "none";
+                            result.style.display = "block";
+                            setTimeout(() => {
+                                result.classList.add("show");
+                            }, 100);
+                        }
+                    });
+                    const formSections = document.querySelectorAll(".analysis-section");
+                    formSections.forEach((section,index)=>{
+                        const fields = section.querySelectorAll("input, select, textarea");
+                        function checkCompletion(){
+                            let completed = true;
+                            fields.forEach(field=>{
+                                if(field.hasAttribute("required") && field.value === ""){
+                                    completed = false;
+                                }
+                            });
+                            if(completed){
+                                updateProgress(index + 1, index +1);
+                            }
+                        }
+                        fields.forEach(field=>{
+                            field.addEventListener("change",checkCompletion);
+                            field.addEventListener("input",checkCompletion);
+                        });
+                    });
+    </script>
+</body>
+</html>

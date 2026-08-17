@@ -1,0 +1,402 @@
+    {% load static %}
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Feedback - CareerPrism</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        
+        <style>
+            :root {
+                --primary-color: #4e54c8;
+                --secondary-color: #8f94fb;
+                --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+                --glass-bg: rgba(255, 255, 255, 0.05);
+                --text-color: #ffffff;
+                --text-muted: #aaa;
+                --border-color: rgba(255, 255, 255, 0.2);
+                --success-color: #4cd137;
+            }
+
+            * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+            body { background: var(--bg-gradient); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 40px 20px; overflow-x: hidden; }
+
+            .circle { position: absolute; border-radius: 50%; z-index: -1; animation: float 6s ease-in-out infinite; }
+            .c1 { width: 350px; height: 350px; top: -80px; left: -80px; background: var(--primary-color); opacity: 0.4; filter: blur(100px); }
+            .c2 { width: 400px; height: 400px; bottom: -100px; right: -100px; background: var(--secondary-color); opacity: 0.3; filter: blur(100px); }
+            @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+            .container { width: 100%; max-width: 600px; background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 24px; backdrop-filter: blur(20px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3); padding: 40px; }
+
+            .header { text-align: center; margin-bottom: 35px; }
+            .header i { font-size: 45px; color: var(--secondary-color); margin-bottom: 15px; }
+            .header h2 { color: var(--text-color); font-size: 28px; margin-bottom: 10px; }
+            .header p { color: var(--text-muted); font-size: 14px; }
+
+            /* Form Styles */
+            .form-group { margin-bottom: 25px; }
+            .form-group label { display: block; color: #ccc; font-size: 14px; margin-bottom: 8px; font-weight: 500; }
+            .form-group label .required { color: #ff6b6b; }
+
+            .input-field, .textarea-field { width: 100%; padding: 14px 15px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 12px; outline: none; color: #fff; font-size: 14px; transition: 0.3s; }
+            .input-field::placeholder, .textarea-field::placeholder { color: #666; }
+            .input-field:focus, .textarea-field:focus { border-color: var(--secondary-color); box-shadow: 0 0 10px rgba(143, 148, 251, 0.3); }
+            .textarea-field { min-height: 100px; resize: vertical; }
+
+            /* Feature Checklist */
+            .feature-row { display: flex; align-items: center; justify-content: space-between; padding: 15px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 12px; transition: 0.3s; }
+            .feature-row:hover { border-color: var(--secondary-color); }
+            .feature-name { color: #fff; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 10px; min-width: 160px; }
+            .feature-name i { color: var(--secondary-color); width: 20px; }
+            .feature-options { display: flex; gap: 12px; }
+            .radio-option { cursor: pointer; position: relative; }
+            .radio-option input { position: absolute; opacity: 0; cursor: pointer; }
+            .radio-label { color: #aaa; font-size: 12px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 8px; transition: 0.3s; }
+            .radio-option:hover .radio-label { border-color: var(--secondary-color); color: #fff; }
+            .radio-option input:checked + .radio-label { background: var(--secondary-color); border-color: var(--secondary-color); color: #fff; }
+
+            /* Star Rating */
+            .rating-group {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 25px;
+            }
+
+            .rating-group label {
+                color: #ccc;
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+
+            .stars {
+                display: flex;
+                gap: 10px;
+            }
+
+            .star {
+                font-size: 32px;
+                color: #444;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+            .star:hover, .star.active {
+                color: #ffd700;
+                transform: scale(1.1);
+            }
+
+
+            /* Category Tags */
+            .category-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+            .tag { padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); border-radius: 20px; color: #aaa; font-size: 13px; cursor: pointer; transition: 0.3s; }
+            .tag:hover, .tag.selected { background: var(--secondary-color); border-color: var(--secondary-color); color: #fff; }
+
+            /* Submit Button */
+            .btn { width: 100%; padding: 14px; border-radius: 30px; border: none; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: 0.3s; margin-top: 10px; box-shadow: 0 5px 20px rgba(78, 84, 200, 0.4); display: flex; justify-content: center; align-items: center; gap: 10px; }
+            .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(78, 84, 200, 0.6); }
+            .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+            .success-view { text-align: center; display: none; }
+            .success-view.show { display: block; animation: fadeIn 0.5s forwards; }
+            .success-view i { font-size: 60px; color: var(--success-color); margin-bottom: 20px; }
+            .success-view h3 { color: #fff; margin-bottom: 10px; }
+            .success-view p { color: var(--text-muted); margin-bottom: 25px; }
+
+            .hidden { display: none !important; }
+            @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+            @media (max-width: 600px) {
+                .feature-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+                .feature-options { width: 100%; justify-content: space-between; }
+            }
+            
+            
+        </style>
+    </head>
+    <body>
+
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+
+        <div class="container"> 
+           
+            <!-- Feedback Form -->
+            <form id="feedbackForm" method="POST" action="{% url 'feedback' %}">
+                {% csrf_token %}
+                <div class="header">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <h2>We'd Love Your Feedback</h2>
+                    <p>Help us improve your AI Career Guidance experience</p>
+                </div>
+
+                <!-- Name (Compulsory) -->
+    <div class="form-group">
+        <label>Your Name <span class="required">*</span></label>
+        <input type="text" class="input-field" name="name" value="{{ request.user.first_name }}"required>
+    </div>
+
+                <!-- Feature Ratings (COMPULSORY) -->
+                <div class="form-group">
+                    <label>Rate the following features: <span class="required">*</span></label>
+                    
+                    <!-- Career Guidance -->
+                    <div class="feature-row">
+                        <div class="feature-name"><i class="fa-solid fa-magnifying-glass-chart"></i> Career Guidance</div>
+                        <div class="feature-options">
+                            <label class="radio-option">
+                                <input type="radio" name="rating_career" value="poor" required>
+                                <span class="radio-label">Poor</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_career" value="average">
+                                <span class="radio-label">Average</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_career" value="good">
+                                <span class="radio-label">Good</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_career" value="excellent">
+                                <span class="radio-label">Excellent</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Roadmap Generator -->
+                    <div class="feature-row">
+                        <div class="feature-name"><i class="fa-solid fa-road"></i> Roadmap Generator</div>
+                        <div class="feature-options">
+                            <label class="radio-option">
+                                <input type="radio" name="rating_roadmap" value="poor" required>
+                                <span class="radio-label">Poor</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_roadmap" value="average">
+                                <span class="radio-label">Average</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_roadmap" value="good">
+                                <span class="radio-label">Good</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_roadmap" value="excellent">
+                                <span class="radio-label">Excellent</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Builder -->
+                    <div class="feature-row">
+                        <div class="feature-name"><i class="fa-solid fa-briefcase"></i> Portfolio Builder</div>
+                        <div class="feature-options">
+                            <label class="radio-option">
+                                <input type="radio" name="rating_portfolio" value="poor" required>
+                                <span class="radio-label">Poor</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_portfolio" value="average">
+                                <span class="radio-label">Average</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_portfolio" value="good">
+                                <span class="radio-label">Good</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_portfolio" value="excellent">
+                                <span class="radio-label">Excellent</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Interview Practice -->
+                    <div class="feature-row">
+                        <div class="feature-name"><i class="fa-solid fa-user-tie"></i> Interview Practice</div>
+                        <div class="feature-options">
+                            <label class="radio-option">
+                                <input type="radio" name="rating_interview" value="poor" required>
+                                <span class="radio-label">Poor</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_interview" value="average">
+                                <span class="radio-label">Average</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_interview" value="good">
+                                <span class="radio-label">Good</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_interview" value="excellent">
+                                <span class="radio-label">Excellent</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracking -->
+                    <div class="feature-row">
+                        <div class="feature-name"><i class="fa-solid fa-chart-line"></i> Progress Tracking</div>
+                        <div class="feature-options">
+                            <label class="radio-option">
+                                <input type="radio" name="rating_progress" value="poor" required>
+                                <span class="radio-label">Poor</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_progress" value="average">
+                                <span class="radio-label">Average</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_progress" value="good">
+                                <span class="radio-label">Good</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="rating_progress" value="excellent">
+                                <span class="radio-label">Excellent</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STAR RATING SECTION (EXISTING - KEEP THIS) -->
+    <div class="rating-group">
+        <label>How would you rate your overall experience? <span class="required"></span></label>
+        <div class="stars">
+            <i class="fa-solid fa-star star" data-rating="1"></i>
+            <i class="fa-solid fa-star star" data-rating="2"></i>
+            <i class="fa-solid fa-star star" data-rating="3"></i>
+            <i class="fa-solid fa-star star" data-rating="4"></i>
+            <i class="fa-solid fa-star star" data-rating="5"></i>
+        </div>
+        <input type="hidden" id="overall_rating" name="overall_rating" required>
+        <span id="ratingText" style="color: #aaa; font-size: 12px; margin-top: 5px; display: block;">Click to rate</span>
+    </div>
+
+                <!-- Category Tags (Optional) -->
+                <div class="form-group">
+                    <label>What best describes your feedback? <span class="optional-text">(Optional)</span></label>
+                    <div class="category-tags">
+                        <span class="tag" onclick="selectTag(this)">Bug Report</span>
+                        <span class="tag" onclick="selectTag(this)">Feature Suggestion</span>
+                        <span class="tag" onclick="selectTag(this)">Career Advice</span>
+                        <span class="tag" onclick="selectTag(this)">UI/UX Issue</span>
+                        <span class="tag" onclick="selectTag(this)">General Praise</span>
+                        <span class="tag" onclick="selectTag(this)">Other</span>
+                    </div>
+                    <input type="hidden" id="category" name="category">
+                </div>
+
+                <!-- Your Feedback (Optional) -->
+                <div class="form-group">
+                    <label>Your Feedback <span class="optional-text">(Optional)</span></label>
+                    <textarea class="textarea-field" name="feedback_text" placeholder="Tell us what you think..."></textarea>
+                </div>
+
+                <!-- Email (Optional) -->
+                <div class="form-group">
+                    <label>Email <span class="optional-text">(Optional - for follow-up)</span></label>
+                    <input type="email" class="input-field" name="email" value="{{request.user.email}}"  placeholder="your@email.com">
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+                </button>
+                <div style="text-align: center; margin-top: 40px; margin-bottom: 20px;">
+    <a href="{% if user.is_authenticated %}{% url 'index2' %}{% else %}{% url 'index' %}{% endif %}"
+       style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px; background: linear-gradient(90deg, #4e54c8, #8f94fb); color: #fff; text-decoration: none; border-radius: 30px; font-size: 14px; font-weight: 600;">
+        <i class="fa-solid fa-house"></i> Back to Home
+    </a>
+</div>
+            </form>
+
+            <!-- Success View -->
+            <div class="success-view" id="successView">
+                <i class="fa-solid fa-circle-check"></i>
+                <h3>Thank You!</h3>
+                <p>Your feedback has been received.<br>We appreciate your time to help us improve.</p>
+                <a href="{% url 'index2' %}" class="btn" style="text-decoration: none; display: inline-block; text-align: center;">
+                    Continue Exploring
+                </a>
+            </div>
+
+        </div>
+
+        <script>
+            // Star Rating Logic
+            let currentRating = 0;  
+
+            const stars = document.querySelectorAll('.star');
+            const ratingText = document.getElementById('ratingText');
+            const ratingLabels = ['', 'Poor', 'Fair', 'Average', 'Good', 'Excellent'];
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    currentRating = star.dataset.rating;
+                    document.getElementById('overall_rating').value = currentRating;
+                    updateStars();
+                });
+                
+                star.addEventListener('mouseover', () => {
+                    const hoverRating = star.dataset.rating;
+                    highlightStars(hoverRating);
+                });
+            });
+
+            document.querySelector('.stars').addEventListener('mouseleave', () => {
+                updateStars();
+            });
+
+            function updateStars() {
+                stars.forEach(star => {
+                    if (star.dataset.rating <= currentRating) {
+                        star.classList.add('active');
+                        star.style.color = '#ffd700';
+                    } else {
+                        star.classList.remove('active');
+                        star.style.color = '#444';
+                    }
+                });
+                ratingText.innerText = currentRating > 0 ? ratingLabels[currentRating] : 'Click to rate';
+            }
+
+            function highlightStars(rating) {
+                stars.forEach(star => {
+                    if (star.dataset.rating <= rating) {
+                        star.style.color = '#ffd700';
+                    } else {
+                        star.style.color = '#444';
+                    }
+                });
+            }
+
+            // Category Tag Selection
+           function selectTag(element) {
+            document.querySelectorAll('.tag')
+            .forEach(t => t.classList.remove('selected'));
+            element.classList.add('selected');
+            document.getElementById('category').value =
+            element.innerText;
+           }                                           
+
+            // Reset Form
+            function resetForm() {
+                document.getElementById('feedbackForm').reset();
+                document.querySelectorAll('.tag').forEach(t => t.classList.remove('selected'));
+                document.getElementById('successView').classList.remove('show');
+                document.getElementById('feedbackForm').classList.remove('hidden');
+                
+                const btn = document.getElementById('submitBtn');
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Feedback';
+                btn.disabled = false;
+            }
+        </script>
+        {% if success %}
+<script>
+window.onload = function() {
+    document.getElementById("feedbackForm").style.display = "none";
+    document.getElementById("successView").classList.add("show");
+}
+</script>
+{% endif %}
+    </body>
+    </html>

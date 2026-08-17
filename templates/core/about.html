@@ -1,0 +1,553 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CareerAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-color: #ffffff;
+            --text-muted: #aaa;
+            --border-color: rgba(255, 255, 255, 0.2);
+            --accent-pink: #c77dff;
+            --accent-cyan: #00d2d3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+            color: var(--text-color);
+        }
+
+        /* Animated Background */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+        .c1 { 
+            width: 400px; height: 400px; top: -100px; right: -100px; 
+            background: var(--primary-color); opacity: 0.3; filter: blur(100px); 
+        }
+        .c2 { 
+            width: 350px; height: 350px; bottom: 10%; left: -80px; 
+            background: var(--secondary-color); opacity: 0.3; filter: blur(80px); 
+        }
+        .c3 {
+            width: 200px; height: 200px; top: 40%; right: 10%;
+            background: var(--accent-pink); opacity: 0.2; filter: blur(60px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero-icon {
+            font-size: 70px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(143, 148, 251, 0.5)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(143, 148, 251, 0.8)); }
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .tagline {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ===== MISSION SECTION ===== */
+        .mission-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .mission-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .mission-content h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .mission-content p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .mission-visual {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ai-brain {
+            font-size: 100px;
+            color: var(--secondary-color);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+
+/* ===== FEATURES SECTION ===== */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+         /* ===== TEAM SECTION ===== */
+.team-section { padding: 90px 30px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; align-items:stretch; }
+.team-card { background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 35px;display: flex;flex-direction: column;height: 100%; text-align: center; transition: 0.4s; position: relative; overflow: hidden; }
+.team-card:hover { transform: translateY(-10px); border-color: var(--secondary-color); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+.team-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); }
+.team-avatar { width: 100px; height: 100px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 20px; border: 4px solid var(--glass-border); }
+.team-card:hover .team-avatar { border-color: var(--secondary-color); transform: scale(1.05); }
+.team-name { font-size: 22px; font-weight: 600; margin-bottom: 5px; }
+.team-role{width: 150px; min-height: 30px;display: flex;align-items: center;justify-content: center;margin: 15px auto;padding: 10px 18px;font-size: 14px;font-weight: 400;color: var(--secondary-color);background: rgba(143,148,251,.15);border-radius: 30px;text-align: center;}
+.team-role.leader { background: rgba(143, 148, 251, 0.3); color: #fff; }
+.team-desc { color: var(--text-muted); font-size: 14px; line-height: 1.7; flex-grow:1;}
+.team-social { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+.team-social a { width: 38px; height: 38px; background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+.team-social a:hover { background: var(--secondary-color); border-color: var(--secondary-color); color: #fff; transform: translateY(-3px); }
+        
+        /* ===== HOW IT WORKS ===== */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .step {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: 0.3s;
+        }
+
+        .step:hover {
+            border-color: var(--secondary-color);
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(78, 84, 200, 0.3), rgba(143, 148, 251, 0.3));
+            border: 1px solid var(--secondary-color);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            box-shadow: 0 5px 20px rgba(78, 84, 200, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(78, 84, 200, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--border-color);
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--secondary-color);
+            background: rgba(143, 148, 251, 0.1);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+             .logo-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.logo-text span {
+    background: linear-gradient(90deg, var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .mission-section { flex-direction: column; text-align: center; }
+            .mission-visual { display: none; }
+            .step { flex-direction: column; text-align: center; }
+            .cta-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+
+    <div class="container">
+        
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-icon">
+                <img src="{% static 'image/logo.png' %}" alt="logo" width="80">
+            </div>
+            <h1 class="logo-text">Career<span>Prism</span></h1>
+            <p class="tagline">
+                Your personal AI-powered career guidance system designed to unlock your potential and guide you toward your dream career.
+            </p>
+        </div>
+
+        <!-- Mission Section -->
+        <div class="mission-section">
+            <div class="mission-content">
+                <h2><i class="fa-solid fa-bullseye"></i> Our Mission</h2>
+                <p>
+                    At CareerPrism, we believe everyone deserves personalized career guidance. Traditional career counseling is expensive, time-consuming, and often inaccessible. 
+                    <br><br>
+                    We leverage cutting-edge <strong>Artificial Intelligence</strong> to analyze your skills, interests, and goals—delivering personalized career pathways instantly. 
+                    Whether you're a student exploring options, a professional seeking a career change, or someone looking to advance—CareerPrism is here to guide your journey.
+                </p>
+            </div>
+            <div class="mission-visual">
+                <i class="fa-solid fa-brain ai-brain"></i>
+            </div>
+        </div>
+
+
+        <!-- Features Section -->
+        <h2 class="section-title">What We Offer</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <h3>AI Career Analysis</h3>
+                <p>Our intelligent algorithms analyze your skills, personality traits, and interests to generate personalized career recommendations.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-road"></i>
+                </div>
+                <h3>Roadmap Generation</h3>
+                <p>Get a customized step-by-step career roadmap with clear milestones, required skills, and learning resources.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <h3>Portfolio Builder</h3>
+                <p>Create professional portfolios that showcase your skills and attract potential employers.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-user-tie"></i></div>
+                <h3>Interview Practice</h3>
+                <p>Practice with AI-powered mock interviews and get real-time feedback to ace your interviews.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h3>Skill Assessment</h3>
+                <p>Identify your strengths and gaps. Get recommendations on skills you need to develop to succeed in your dream role.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <h3>Progress Tracking</h3>
+                <p>Track your career growth with detailed analytics and milestone achievements.</p>
+            </div>
+        </div>
+
+         <!-- Team Section -->
+<h2 class="section-title">Meet Our Team</h2>
+
+<div class="team-grid">
+    <!-- Team Member 1 - Gaurav (Leader) -->
+    <div class="team-card">
+        <div class="team-avatar">
+            <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <h3 class="team-name">Gaurav</h3>
+        <span class="team-role">Member 1</span>
+        <p class="team-desc">Led the development of CareerPrism by managing the project architecture, backend development, database integration, and AI implementation. While coordinating the team's workflow throughout the project and ensuring seamless functionality across the platform.</p>
+        <div class="team-social">   
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+    </div>
+
+    <!-- Team Member 2 - Bhargwi -->
+    <div class="team-card">
+        <div class="team-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <h3 class="team-name">Bhargwi</h3>
+        <span class="team-role">Member 2</span>
+        <p class="team-desc">Played a key role in designing CareerPrism's responsive and intuitive user interfaces and authentication system enhancing the overall user experience. Contributed to AI integration and developed engaging interfaces for all four main modules, with a strong emphasis on usability, accessibility, modern,and professional design principles. </p>
+        <div class="team-social">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+    </div>
+
+    <!-- Team Member 3 - Kashish -->
+    <div class="team-card">
+        <div class="team-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <h3 class="team-name">Kashish</h3>
+        <span class="team-role">Member 3</span>
+        <p class="team-desc">Contributed to the visual planning of CareerPrism by designing the Career Analysis interface and assisting with UI ideation. Supported the project through research, feature planning, testing, and quality assurance to enhance functionality and deliver a refined user experience.</p>
+        <div class="team-social">
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#"><i class="fa-brands fa-dribbble"></i></a>
+            <a href="#"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+    </div>
+</div>
+
+
+      <!-- How It Works -->
+       &nbsp;
+        <h2 class="section-title">How It Works</h2>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Create Your Profile</h3>
+                    <p>Sign up and tell us about your education, skills, interests, and career aspirations.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>AI Analysis</h3>
+                    <p>Our advanced AI algorithms process your data to identify the best career matches for you.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Receive Your Plan</h3>
+                    <p>Get a personalized career roadmap with milestones, skill requirements, and learning resources.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Track Progress</h3>
+                    <p>Follow your career growth with detailed analytics and milestone achievements.</p>
+                </div>
+            </div>
+            <!-- Back to Home Button -->
+<div style="text-align: center; margin-top: 40px; margin-bottom: 20px;">
+    <a href="{% if user.is_authenticated %}{% url 'index2' %}{% else %}{% url 'index' %}{% endif %}"
+       style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px; background: linear-gradient(90deg, #4e54c8, #8f94fb); color: #fff; text-decoration: none; border-radius: 30px; font-size: 14px; font-weight: 600;">
+        <i class="fa-solid fa-house"></i> Back to Home
+    </a>
+</div>

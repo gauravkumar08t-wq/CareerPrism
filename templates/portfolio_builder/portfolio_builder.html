@@ -1,0 +1,1374 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Builder - CareerPrism</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            /* EXACT THEME SCHEME COPIED FROM ROADMAP GENERATOR */
+            --primary-color: #6c5ce7; 
+            --secondary-color: #a29bfe; 
+            --bg-gradient: linear-gradient(135deg, #0f0c20 0%, #15102a 100%); 
+            --glass-bg: rgba(255, 255, 255, 0.03); 
+            --glass-active: rgba(255, 255, 255, 0.08);
+            --text-color: #ffffff; 
+            --text-muted: #8b8a9f; 
+            --border-color: rgba(255, 255, 255, 0.1); 
+            --success: #00b894; 
+            --warning: #fdcb6e;
+            --input-bg: rgba(0, 0, 0, 0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-gradient); min-height: 100vh; color: var(--text-color); overflow-x: hidden; background-attachment: fixed; }
+        
+        .bg-shapes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .shape { position: absolute; border-radius: 50%; filter: blur(100px); animation: float 8s ease-in-out infinite; }
+        .c1 { width: 400px; height: 400px; background: var(--primary-color); opacity: 0.15; top: -100px; left: -100px; }
+        .c2 { width: 500px; height: 500px; background: var(--secondary-color); opacity: 0.1; bottom: -150px; right: -100px; }
+        @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background: rgba(15, 12, 32, 0.95); border-bottom: 1px solid var(--border-color); position: fixed; width: 100%; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; text-decoration: none; color: #fff; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--secondary-color); }
+        
+        .main { padding: 120px 20px 40px; max-width: 900px; margin: 0 auto; }
+        .page-header { text-align: center; margin-bottom: 50px; }
+        
+        /* MATCHED SHINE ICON MECHANIC WITH DROPSHADOW GLOW */
+        .page-icon { 
+            width: 70px; height: 70px; 
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); 
+            border-radius: 22px; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 30px; margin: 0 auto 15px; 
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.3); 
+            color: #fff;
+        }
+        .page-header h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .page-header p { color: var(--text-muted); font-size: 15px; }
+        
+        .tabs-nav { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+        .tab-link { padding: 10px 22px; background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 30px; color: var(--text-muted); text-decoration: none; font-size: 13px; transition: all 0.3s; }
+        .tab-link:hover, .tab-link.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3); }
+        
+        /* Unified Panel Cards */
+        .portfolio-card { background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 30px; margin-bottom: 30px; backdrop-filter: blur(20px); }
+        .portfolio-card h2 { font-size: 18px; font-weight: 600; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; color: #fff; }
+        .portfolio-card h2 i { color: var(--secondary-color); }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+        .form-group.full-width { grid-column: span 2; }
+        
+        label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        input[type="text"], input[type="email"], input[type="url"], textarea {
+            width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; color: #fff; font-size: 14px; outline: none; transition: all 0.3s;
+        }
+        input:focus, textarea:focus { border-color: var(--secondary-color); background: rgba(0,0,0,0.6); }
+        textarea { resize: none; min-height: 100px; font-family: inherit; }
+        
+        /* Project Showcase Segment Items */
+        .project-item { display: flex; flex-direction: column; gap: 20px; padding: 25px; background: var(--input-bg); border-radius: 18px; margin-bottom: 25px; border: 1px solid var(--border-color); transition: background-color 0.3s; }
+        .project-item:hover { background: var(--glass-active); }
+        .project-item-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 5px; }
+        .project-title-group { display: flex; align-items: center; gap: 12px; }
+        
+        .project-index-icon { width: 32px; height: 32px; background: rgba(108, 92, 231, 0.15); border: 1px solid var(--border-color); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--secondary-color); }
+        .delete-btn { background: transparent; border: none; color: #ff5e5e; cursor: pointer; font-size: 13px; font-weight: 600; transition: opacity 0.2s; display: flex; align-items: center; gap: 6px; }
+        .delete-btn:hover { opacity: 0.8; }
+
+        /* Integrated Skill Badges Matrix */
+        .skills-wrapper { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .skill-tag { background: rgba(108, 92, 231, 0.15); border: 1px solid rgba(108, 92, 231, 0.3); color: var(--secondary-color); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .skill-tag i { cursor: pointer; font-size: 11px; color: var(--text-muted); transition: color 0.2s; }
+        .skill-tag i:hover { color: #ff5e5e; }
+        
+        /* Component Control Actions Framework */
+        .add-btn { width: 100%; padding: 14px; border-radius: 14px; border: 2px dashed var(--border-color); background: transparent; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s; margin-top: 5px; }
+        .add-btn:hover { border-color: var(--secondary-color); color: #fff; background: rgba(108, 92, 231, 0.05); }
+        
+        .btn { width: 100%; padding: 14px; border-radius: 14px; border: none; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2); margin-top: 10px; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4); }
+        
+        .back-btn { display: block; text-align: center; margin-top: 40px; color: var(--secondary-color); text-decoration: none; font-size: 14px; }
+        #profile-image{
+    display:none;
+}
+        .file-upload{
+
+display:inline-flex;
+align-items:center;
+gap:10px;
+
+padding:12px 20px;
+
+background:rgba(108,92,231,.15);
+
+border:1px solid rgba(108,92,231,.3);
+
+border-radius:12px;
+
+cursor:pointer;
+
+color:#fff;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.file-upload:hover{
+
+background:var(--primary-color);
+
+}
+.profile-preview-container{
+    display:flex;
+    justify-content:center;
+    margin-top:25px;
+}
+.logo-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.logo-text span {
+    background: linear-gradient(90deg, var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+#profile-preview{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid var(--primary-color);
+}
+        
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .form-group.full-width { grid-column: span 1; } }
+        @media (max-width: 600px) { .main { padding: 100px 15px 30px; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape c1"></div>
+        <div class="shape c2"></div>
+    </div>
+    <nav>
+        <a href="{% url 'index2' %}" class="logo">
+    <img src="{% static 'image/logo.png' %}" alt="logo" width="50">
+    <h2 class="logo-text">Career<span>Prism</span></h2>
+</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'career_analysis' %}">Career Analysis</a></li>
+            <li><a href="{% url 'roadmap_generator' %}">Roadmap Generator</a></li>
+            <li><a href="{% url 'portfolio_builder' %}" class="active">Portfolio Builder</a></li>
+            <li><a href="{% url 'interview_practice' %}">Interview Practice</a></li>
+        </ul>
+    </nav>
+
+    <main class="main">
+        <div class="page-header">
+            <div class="page-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <h1>Portfolio Builder</h1>
+            <p>Showcase your details and technical execution to stand out to employers.</p>
+        </div>
+
+        <div class="tabs-nav">
+            <a href="{% url 'career_analysis' %}" class="tab-link">Career Analysis</a>
+            <a href="{% url 'roadmap_generator' %}" class="tab-link">Roadmap</a>
+            <a href="{% url 'portfolio_builder' %}" class="tab-link active">Portfolio</a>
+            <a href="{% url 'interview_practice' %}" class="tab-link">Interview</a>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="portfolio-card">
+                <h2><i class="fa-solid fa-user"></i> Personal Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full_name" 
+                        value="{{ portfolio.full_name }}" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="professional-title">Professional Title</label>
+                        <input type="text" id="professional-title" name="title" value="{{ portfolio.professional_title }}" placeholder="Full Stack Developer / Data Scientist" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="bio">Professional Bio</label>
+                        <textarea id="bio" name="bio" placeholder="Briefly describe your expertise, career focus, and what drives you...">{{ portfolio.professional_bio }}</textarea>
+                        <button type="button" class="btn" id="generate-bio"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Generate with AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <h2><i class="fa-solid fa-link"></i> Social & Professional Links</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" name="email" value="{{ portfolio.email }}"  placeholder="yourname@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="github"><i class="fa-brands fa-github"></i> GitHub URL</label>
+                        <input type="url" id="github" name="github" value="{{ portfolio.github }}"placeholder="https://github.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn URL</label>
+                        <input type="url" id="linkedin" name="linkedin" value="{{ portfolio.linkedin }}"placeholder="https://myportfolio.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio-url"><i class="fa-solid fa-globe"></i> Personal Website / Other</label>
+                        <input type="url" id="portfolio-url" name="portfolio_url" value="{{ portfolio.portfolio_url }}">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-card">
+                <h2><i class="fa-solid fa-user-circle"></i> Profile Picture</h2>
+                <div class="form-group">
+                    <label>Upload Profile Picture</label>
+                    <label for="profile-image" class="file-upload"> <i class="fa-solid fa-upload"></i> Choose Profile Picture</label>
+                    <input type="file"id="profile-image"name="profile_image"accept="image/*">
+                </div>
+                <div class="profile-preview-container">
+                    <img id="profile-preview" src="{% if portfolio.profile_image %}{{ portfolio.profile_image.url }}{% endif %}"{% if not portfolio.profile_image %}style="display:none;"{% endif %}>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <h2><i class="fa-solid fa-brain"></i> Key Skills </h2>
+                <div class="form-group">
+                    <label>Add Skill</label>
+                    <div style="display:flex;gap:10px;">
+                        <input  type="text" id="skill-input" placeholder="Python, React, SQL">
+                        <button type="button" class="tab-link" id="add-skill-btn"> Add </button>
+                    </div>
+                    <div class="skills-wrapper" id="skills-container">
+                        {% for skill in skills %}
+                        <span class="skill-tag">
+                            {{ skill.skill }}
+                            <input  type="hidden" name="skills[]" value="{{ skill.skill }}">
+                            <i class="fa-solid fa-xmark"></i>
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="portfolio-card"><h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+                <div id="education-container">
+                    {% for education in educations %}
+                    <div class="project-item">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>College</label>
+                                <input type="text" name="college[]" value="{{ education.college }}">
+                             </div>
+                             <div class="form-group">
+                                <label>Degree</label>
+                                <input type="text" name="degree[]" value="{{ education.degree }}">
+                            </div>
+                            <div class="form-group">
+                                <label>CGPA</label>
+                                <input type="text" name="cgpa[]" value="{{ education.cgpa }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Passing Year</label>
+                                <input type="text" name="passing_year[]" value="{{ education.passing_year }}">
+                            </div>
+                        </div>
+                        <button type="button" class="delete-btn"><i class="fa-solid fa-trash"></i> Remove </button>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="add-btn" id="add-education"> + Add Education </button>
+            </div>
+            
+            <div class="portfolio-card">
+                <h2><i class="fa-solid fa-code-branch"></i>Projects Showcase</h2>
+                <div id="projects-container">
+                    {% for project in projects %}
+                    <div class="project-item">
+                        <div class="project-item-header">
+                            <div class="project-title-group">
+                                <div class="project-index-icon">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <span style="font-weight:600">Project #{{ forloop.counter }}</span>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Project Title</label>
+                                <input type="text" name="project_title[]" class="project-title" value="{{ project.title }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Tech Stack</label>
+                                <input type="text" name="project_tech[]" class="project-tech" value="{{ project.tech_stack }}">
+                            </div>
+                            <div class="form-group">
+                                <label>GitHub URL</label>
+                                <input type="url" name="project_github[]" value="{{ project.github }}">
+                            </div>
+                            <div class="form-group">
+                                <label>Live Demo</label>
+                                <input type="url" name="project_demo[]" value="{{ project.live_demo }}">
+                            </div>
+                            <div class="form-group full-width">
+                            <label>Description</label><textarea name="project_desc[]"class="project-desc">{{ project.description }}</textarea>
+                        </div>
+                        <div class="form-group">
+                            <button type="button" class="btn generate-project-desc"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Description</button>
+                        </div>
+                        </div>
+                        <button type="button" class="delete-btn"><i class="fa-solid fa-trash"></i> Remove</button>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button type="button" class="add-btn" id="add-project-btn"><i class="fa-solid fa-plus"></i>Add Project</button>
+            </div>
+            
+            <div class="portfolio-card">
+
+    <h2>
+        <i class="fa-solid fa-briefcase"></i>
+        Experience
+    </h2>
+
+    <div id="experience-container">
+
+{% for experience in experiences %}
+
+<div class="project-item">
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Company</label>
+            <input
+                type="text"
+                name="company[]"
+                value="{{ experience.company }}">
+        </div>
+
+        <div class="form-group">
+            <label>Role</label>
+            <input
+                type="text"
+                name="role[]"
+                value="{{ experience.role }}">
+        </div>
+
+        <div class="form-group">
+            <label>Duration</label>
+            <input
+                type="text"
+                name="duration[]"
+                value="{{ experience.duration }}">
+        </div>
+
+        <div class="form-group full-width">
+            <label>Description</label>
+            <textarea
+                name="description[]">{{ experience.description }}</textarea>
+        
+<button
+type="button"
+class="btn generate-experience">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+Generate Description
+
+</button>
+    </div>
+    </div>
+
+    <button
+        type="button"
+        class="delete-btn">
+
+        <i class="fa-solid fa-trash"></i>
+
+        Remove
+
+    </button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+    <button
+        type="button"
+        class="add-btn"
+        id="add-experience">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Experience
+
+    </button>
+
+</div>
+
+<div class="portfolio-card">
+
+    <h2>
+        <i class="fa-solid fa-certificate"></i>
+        Certifications
+    </h2>
+
+    <div id="certification-container">
+
+{% for certification in certifications %}
+
+<div class="project-item">
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label>Certificate Name</label>
+            <input
+                type="text"
+                name="certificate_name[]"
+                value="{{ certification.certificate_name }}">
+        </div>
+
+        <div class="form-group">
+            <label>Organization</label>
+            <input
+                type="text"
+                name="organization[]"
+                value="{{ certification.organization }}">
+        </div>
+
+        <div class="form-group">
+            <label>Year</label>
+            <input
+                type="text"
+                name="certificate_year[]"
+                value="{{ certification.year }}">
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="delete-btn">
+
+        <i class="fa-solid fa-trash"></i>
+
+        Remove
+
+    </button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+    <button
+        type="button"
+        class="add-btn"
+        id="add-certification">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Certification
+
+    </button>
+
+</div>
+
+
+<div class="portfolio-card">
+
+    <h2>
+        <i class="fa-solid fa-trophy"></i>
+        Achievements
+    </h2>
+
+    <div id="achievement-container">
+
+{% for achievement in achievements %}
+
+<div class="project-item">
+
+    <div class="form-group">
+
+        <label>Achievement</label>
+
+        <textarea
+            name="achievement[]">{{ achievement.achievement }}</textarea>
+<button
+type="button"
+class="btn generate-achievement">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Generate with AI
+
+</button>
+    </div>
+
+    <button
+        type="button"
+        class="delete-btn">
+
+        <i class="fa-solid fa-trash"></i>
+
+        Remove
+
+    </button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+    <button
+        type="button"
+        class="add-btn"
+        id="add-achievement">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Achievement
+
+    </button>
+
+</div>
+                    
+               
+            </div>
+
+           <div style="display:flex;gap:15px;flex-wrap:wrap;">
+
+    <button
+type="button"
+class="btn"
+id="new-portfolio-btn"
+data-url="{% url 'new_portfolio' %}">
+
+        Create New Portfolio
+
+    </button>
+<button
+type="button"
+class="btn"
+id="generate-portfolio-ai">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Generate AI Portfolio
+
+<button
+type="submit"
+class="btn"
+formaction="{% url 'download_portfolio_pdf' %}"
+formmethod="post">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+Download Professional Portfolio
+
+</button>
+    <button
+        type="submit"
+        class="btn">
+
+        <i class="fa-solid fa-download"></i>
+
+        Save Changes
+
+    </button>
+
+</div>
+        </form>
+
+        <a href="{% url 'index2' %}" class="back-btn">← Back to Home</a>
+    </main>
+</body>
+<script>
+
+let projectCount =
+document.querySelectorAll(".project-item").length;
+
+document
+.getElementById("add-project-btn")
+.addEventListener("click", addProject);
+
+function addProject(){
+
+    projectCount++;
+
+    const container =
+    document.getElementById(
+        "projects-container"
+    );
+
+    const project = document.createElement("div");
+
+    project.className = "project-item";
+
+    project.innerHTML = `
+
+        <div class="project-item-header">
+
+            <div class="project-title-group">
+
+                <div class="project-index-icon">
+
+                    <i class="fa-solid fa-code"></i>
+
+                </div>
+
+                <span
+                style="font-weight:600">
+
+                Project #${projectCount}
+
+                </span>
+
+            </div>
+
+            <button
+            type="button"
+            class="delete-btn">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Remove
+
+            </button>
+
+        </div>
+
+        <div class="form-grid">
+
+    <div class="form-group">
+
+        <label>Project Title</label>
+
+        <input
+        type="text"
+        name="project_title[]"
+        class="project-title">
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Tech Stack</label>
+
+        <input
+        type="text"
+        name="project_tech[]"
+        class="project-tech"
+        placeholder="Python, Django, HTML, CSS">
+
+    </div>
+
+    <div class="form-group">
+
+        <label>GitHub URL</label>
+
+        <input
+        type="url"
+        name="project_github[]">
+
+    </div>
+
+    <div class="form-group">
+
+        <label>Live Demo</label>
+
+        <input
+        type="url"
+        name="project_demo[]">
+
+    </div>
+
+    <div class="form-group full-width">
+
+        <label>Description</label>
+
+        <button
+type="button"
+class="btn generate-project-desc">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Generate Description
+
+</button>
+
+<label>Description</label>
+
+<textarea
+name="project_desc[]"
+class="project-desc"></textarea>
+
+    </div>
+
+</div>
+
+    `;
+
+    project
+    .querySelector(".delete-btn")
+    .addEventListener(
+        "click",
+        function(){
+
+            project.remove();
+
+            updateNumbers();
+
+        }
+    );
+
+    container.appendChild(project);
+
+}
+
+function updateNumbers(){
+
+    const cards =
+    document.querySelectorAll(
+        ".project-item"
+    );
+
+    projectCount = 0;
+
+    cards.forEach(card=>{
+
+        projectCount++;
+
+        card.querySelector(
+        ".project-title-group span"
+        ).innerHTML =
+        `Project #${projectCount}`;
+
+    });
+
+}
+
+
+function addDynamicCard(containerId, html) {
+
+    const container = document.getElementById(containerId);
+
+    const card = document.createElement("div");
+
+    card.className = "project-item";
+
+    card.innerHTML = html;
+
+    card.querySelector(".delete-btn").onclick = function () {
+        card.remove();
+    };
+
+    container.appendChild(card);
+
+}
+
+
+const skillInput =
+document.getElementById("skill-input");
+
+const addSkillBtn =
+document.getElementById("add-skill-btn");
+
+const skillsContainer =
+document.getElementById("skills-container");
+
+addSkillBtn.addEventListener(
+"click",
+addSkill
+);
+
+skillInput.addEventListener(
+"keypress",
+function(e){
+
+    if(e.key==="Enter"){
+
+        e.preventDefault();
+
+        addSkill();
+
+    }
+
+});
+
+function addSkill(){
+
+    const value =
+    skillInput.value.trim();
+
+    if(value==="") return;
+
+    const tag =
+    document.createElement("span");
+
+    tag.className="skill-tag";
+
+    tag.innerHTML=`
+
+        ${value}
+
+        <input
+        type="hidden"
+        name="skills[]"
+        value="${value}">
+
+        <i class="fa-solid fa-xmark"></i>
+
+    `;
+
+    tag.querySelector("i")
+    .onclick=function(){
+
+        tag.remove();
+
+    };
+
+    skillsContainer.appendChild(tag);
+
+    skillInput.value="";
+
+}
+
+document.getElementById("add-education").onclick = function () {
+
+    addDynamicCard(
+        "education-container",
+
+        `
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>College</label>
+                <input type="text" name="college[]">
+            </div>
+
+            <div class="form-group">
+                <label>Degree</label>
+                <input type="text" name="degree[]">
+            </div>
+
+            <div class="form-group">
+                <label>CGPA</label>
+                <input type="text" name="cgpa[]">
+            </div>
+
+            <div class="form-group">
+                <label>Passing Year</label>
+                <input type="text" name="passing_year[]">
+            </div>
+
+        </div>
+
+        <button type="button" class="delete-btn">
+            <i class="fa-solid fa-trash"></i>
+            Remove
+        </button>
+        `
+    );
+
+};
+
+document.getElementById("add-experience").onclick = function () {
+
+    addDynamicCard(
+        "experience-container",
+
+        `
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Company</label>
+                <input type="text" name="company[]">
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <input type="text" name="role[]">
+            </div>
+
+            <div class="form-group">
+                <label>Duration</label>
+                <input type="text" name="duration[]">
+            </div>
+
+            <div class="form-group full-width">
+
+    <label>Description</label>
+
+    <textarea name="description[]"></textarea>
+
+    <button
+        type="button"
+        class="btn generate-experience">
+
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+        Generate Description
+
+    </button>
+
+</div>
+
+        </div>
+
+        <button type="button" class="delete-btn">
+            <i class="fa-solid fa-trash"></i>
+            Remove
+        </button>
+        `
+    );
+
+};
+
+document.getElementById("add-certification").onclick = function () {
+
+    addDynamicCard(
+        "certification-container",
+
+        `
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Certificate Name</label>
+                <input type="text" name="certificate_name[]">
+            </div>
+
+            <div class="form-group">
+                <label>Organization</label>
+                <input type="text" name="organization[]">
+            </div>
+
+            <div class="form-group">
+                <label>Year</label>
+                <input type="text" name="certificate_year[]">
+            </div>
+
+        </div>
+
+        <button type="button" class="delete-btn">
+            <i class="fa-solid fa-trash"></i>
+            Remove
+        </button>
+        `
+    );
+
+};
+
+document.getElementById("add-achievement").onclick = function () {
+
+    addDynamicCard(
+        "achievement-container",
+
+        `
+        <div class="form-group">
+
+            <label>Achievement</label>
+
+            <div class="form-group">
+
+
+
+<textarea
+name="achievement[]"></textarea>
+
+<button
+type="button"
+class="btn generate-achievement">
+
+<i class="fa-solid fa-wand-magic-sparkles"></i>
+
+Generate with AI
+
+</button>
+
+</div>
+
+        </div>
+
+        <button type="button" class="delete-btn">
+            <i class="fa-solid fa-trash"></i>
+            Remove
+        </button>
+        `
+    );
+
+};
+document.querySelectorAll(".project-item .delete-btn").forEach(btn => {
+
+    btn.addEventListener("click", function () {
+
+        const card = this.closest(".project-item");
+
+        // Ignore project cards because they already have their own handler
+        if (card.closest("#projects-container")) return;
+
+        card.remove();
+
+    });
+
+});
+
+document
+.getElementById("generate-bio")
+.onclick = async function(){
+
+    const title =
+    document.getElementById(
+        "professional-title"
+    ).value;
+
+    const skills =
+    Array.from(
+        document.querySelectorAll(
+            "input[name='skills[]']"
+        )
+    )
+    .map(x=>x.value)
+    .join(", ");
+
+    const csrf =
+    document.querySelector(
+        "[name=csrfmiddlewaretoken]"
+    ).value;
+
+    const response =
+    await fetch("/portfolio/generate-bio/",{
+
+        method:"POST",
+
+        headers:{
+            "X-CSRFToken":csrf,
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:new URLSearchParams({
+            title:title,
+            skills:skills
+        })
+
+    });
+
+    
+
+    const data =
+    await response.json();
+    console.log(data);
+
+console.log(document.getElementById("bio"));
+
+document.getElementById("bio").value = data.bio;
+const projects = document.querySelectorAll(".project-desc");
+
+projects.forEach((box, i) => {
+    console.log("Project", i, data.projects[i]);
+    if (data.projects && data.projects[i]) {
+        box.value = data.projects[i].description;
+    }
+});
+
+const experiences = document.querySelectorAll("textarea[name='description[]']");
+
+experiences.forEach((box, i) => {
+    console.log("Experience", i, data.experience[i]);
+    if (data.experience && data.experience[i]) {
+        box.value = data.experience[i].description;
+    }
+});
+
+const achievements = document.querySelectorAll("textarea[name='achievement[]']");
+
+achievements.forEach((box, i) => {
+    console.log("Achievement", i, data.achievements[i]);
+    if (data.achievements && data.achievements[i]) {
+        box.value = data.achievements[i].achievement;
+    }
+});
+
+};
+
+document.addEventListener("click", async function (e) {
+
+    if (!e.target.closest(".generate-project-desc"))
+        return;
+
+    const card = e.target.closest(".project-item");
+
+    const title =
+        card.querySelector(".project-title").value;
+
+    const tech =
+        card.querySelector(".project-tech").value;
+
+    if (title.trim() === "") {
+
+        alert("Enter project title first.");
+
+        return;
+
+    }
+
+    const formData = new FormData();
+
+    formData.append("title", title);
+
+    formData.append("tech", tech);
+
+    const response = await fetch(
+        "/portfolio/generate-project-description/",
+        {
+            method: "POST",
+
+            headers: {
+                "X-CSRFToken":
+                    document.querySelector(
+                        "[name=csrfmiddlewaretoken]"
+                    ).value,
+            },
+
+            body: formData,
+        }
+    );
+
+    const data = await response.json();
+
+    card.querySelector(".project-desc").value =
+        data.description;
+
+});
+
+document.addEventListener("click", async function(e){
+
+    if(!e.target.closest(".generate-experience"))
+        return;
+
+    const card = e.target.closest(".project-item");
+
+    const company =
+        card.querySelector("input[name='company[]']").value;
+
+    const role =
+        card.querySelector("input[name='role[]']").value;
+
+    if(role.trim()==""){
+        alert("Enter role first.");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("company", company);
+    formData.append("role", role);
+
+    const response = await fetch(
+        "/portfolio/generate-experience/",
+        {
+            method:"POST",
+
+            headers:{
+                "X-CSRFToken":
+                document.querySelector("[name=csrfmiddlewaretoken]").value
+            },
+
+            body:formData
+        }
+    );
+
+    const data = await response.json();
+
+    card.querySelector("textarea[name='description[]']").value =
+        data.description;
+
+});
+
+document.addEventListener("click", async function(e){
+
+    if(!e.target.closest(".generate-achievement"))
+        return;
+
+    const skills = Array.from(
+        document.querySelectorAll("input[name='skills[]']")
+    )
+    .map(x=>x.value)
+    .join(", ");
+
+    const formData = new FormData();
+
+    formData.append("skills", skills);
+
+    const response = await fetch(
+        "/portfolio/generate-achievement/",
+        {
+            method:"POST",
+
+            headers:{
+                "X-CSRFToken":
+                document.querySelector("[name=csrfmiddlewaretoken]").value
+            },
+
+            body:formData
+        }
+    );
+
+    const data = await response.json();
+
+    e.target
+     .closest(".form-group")
+     .querySelector("textarea")
+     .value = data.achievement;
+
+});
+document
+.getElementById("new-portfolio-btn")
+.onclick = function(){
+
+    if(confirm(
+        "Clear the current portfolio and start a new one?"
+    )){
+
+        window.location.href=this.dataset.url;
+
+    }
+
+};
+document
+.getElementById("profile-image")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        const img =
+        document.getElementById("profile-preview");
+
+        img.src = e.target.result;
+        img.style.display = "block";
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+document
+.getElementById("generate-portfolio-ai")
+.onclick = async function(){
+
+    const form =
+    document.querySelector("form");
+
+    const formData =
+    new FormData(form);
+
+   const response =
+await fetch(
+    "/portfolio/generate-ai/",
+    {
+        method:"POST",
+
+        headers:{
+            "X-CSRFToken":
+            document.querySelector(
+            "[name=csrfmiddlewaretoken]"
+            ).value
+        },
+
+        body:formData
+    }
+);
+
+document
+.getElementById("download-ai-portfolio")
+.onclick = async function () {
+
+    // Save latest changes first
+    document.querySelector("form").submit();
+
+    // Small delay so Django finishes saving
+    setTimeout(function () {
+
+        window.location.href =
+            "/portfolio/download-pdf/";
+
+    }, 800);
+
+};
+
+const data = await response.json();
+
+console.log("AI Response:", data);
+console.log("Bio textarea", document.getElementById("bio"));
+console.log("Project textareas", document.querySelectorAll(".project-desc"));
+console.log("Experience textareas", document.querySelectorAll("textarea[name='description[]']"));
+console.log("Achievement textareas", document.querySelectorAll("textarea[name='achievement[]']"));
+
+alert("Response received");
+
+// Update Bio
+document.getElementById("bio").value = data.bio;
+
+// Update Projects
+document.querySelectorAll(".project-desc").forEach((box, index) => {
+    console.log("Project", index, data.projects[index]);
+    if (data.projects[index]) {
+        box.value = data.projects[index].description;
+    }
+});
+
+// Update Experience
+document.querySelectorAll("textarea[name='description[]']").forEach((box, index) => {
+    console.log("Experience", index, data.experience[index]);
+    if (data.experience[index]) {
+        box.value = data.experience[index].description;
+    }
+});
+
+// Update Achievements
+document.querySelectorAll("textarea[name='achievement[]']").forEach((box, index) => {
+    console.log("Achievement", index, data.achievements[index]);
+    if (data.achievements[index]) {
+        box.value = data.achievements[index].achievement;
+    }
+});
+
+alert("AI Portfolio Generated Successfully!");
+
+// Save the AI-updated portfolio
+form.submit();
+    };
+</script>
+
+</html>

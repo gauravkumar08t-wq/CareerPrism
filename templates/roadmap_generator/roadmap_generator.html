@@ -1,0 +1,959 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap Generator - CareerPrism</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary-color: #6c5ce7; 
+            --secondary-color: #a29bfe; 
+            --bg-gradient: linear-gradient(135deg, #0f0c20 0%, #15102a 100%); 
+            --glass-bg: rgba(255, 255, 255, 0.03); 
+            --glass-active: rgba(255, 255, 255, 0.08);
+            --text-color: #ffffff; 
+            --text-muted: #8b8a9f; 
+            --border-color: rgba(255, 255, 255, 0.1); 
+            --success: #00b894; 
+            --warning: #fdcb6e;
+            --input-bg: rgba(0, 0, 0, 0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-gradient); min-height: 100vh; color: var(--text-color); overflow-x: hidden; }
+        
+        .bg-shapes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .shape { position: absolute; border-radius: 50%; filter: blur(100px); animation: float 8s ease-in-out infinite; }
+        .c1 { width: 400px; height: 400px; background: var(--primary-color); opacity: 0.15; top: -100px; left: -100px; }
+        .c2 { width: 500px; height: 500px; background: var(--secondary-color); opacity: 0.1; bottom: -150px; right: -100px; }
+        @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; background: rgba(15, 12, 32, 0.95); border-bottom: 1px solid var(--border-color); position: fixed; width: 100%; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+        .logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; text-decoration: none; color: #fff; }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--secondary-color); }
+        
+        .main { padding: 120px 20px 40px; max-width: 1050px; margin: 0 auto; }
+        .page-header { text-align: center; margin-bottom: 50px; }
+        .page-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 15px; box-shadow: 0 8px 24px rgba(108, 92, 231, 0.3); }
+        .page-header h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+        .page-header p { color: var(--text-muted); font-size: 15px; }
+        
+        .tabs-nav { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+        .tab-link { padding: 10px 22px; background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 30px; color: var(--text-muted); text-decoration: none; font-size: 13px; transition: all 0.3s; }
+        .tab-link:hover, .tab-link.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3); }
+        
+        /* 2-Column Dashboard Optimization */        
+        .panel-card { background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 25px; backdrop-filter: blur(20px); }
+        .panel-card h2 { font-size: 18px; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; }
+        .panel-card h2 i { color: var(--secondary-color); }
+        
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+#skill-input{
+    width:100%;
+    padding:12px 14px;
+    background:var(--input-bg);
+    border:1px solid var(--border-color);
+    border-radius:12px;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    transition:.3s;
+}
+
+#skill-input:focus{
+    border-color:var(--secondary-color);
+}
+
+#skill-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:12px;
+}
+
+.skill-tag{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    background:#5e52a8;
+
+    color:white;
+
+    padding:8px 15px;
+
+    border-radius:22px;
+
+    font-size:14px;
+
+    font-weight:500;
+}
+
+.skill-tag span{
+
+    cursor:pointer;
+
+    color:#d7d3ef;
+
+    font-size:18px;
+
+    line-height:1;
+}
+
+.skill-tag span:hover{
+    color:white;
+}
+        
+        input[type="text"], select, textarea {
+            width: 100%; padding: 12px 14px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; color: #fff; font-size: 14px; outline: none; transition: all 0.3s;
+        }
+        input:focus, select:focus, textarea:focus { border-color: var(--secondary-color); background: rgba(0,0,0,0.6); }
+        textarea { resize: none; min-height: 60px; font-family: inherit; }
+        select option { background: #15102a; color: #fff; }
+        
+        /* Slider Components */
+        .slider-wrapper { display: flex; flex-direction: column; gap: 5px; background: var(--input-bg); padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .slider-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+        input[type="range"] { width: 100%; accent-color: var(--primary-color); margin-top: 8px; cursor: pointer; }
+        
+        /* Interactive Tree Map Timeline */
+ 
+        
+   
+        
+     
+        .node-header h3 { font-size: 16px; font-weight: 600; color: #fff; }
+        .node-time { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(255,255,255,0.05); padding: 3px 10px; border-radius: 20px; color: var(--secondary-color); }
+        
+        .node-status { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; margin-top: 12px; padding: 4px 10px; border-radius: 8px; }
+        .status-done { background: rgba(0, 184, 148, 0.15); color: var(--success); }
+        .status-progress { background: rgba(253, 203, 110, 0.15); color: var(--warning); }
+        .status-upcoming { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+        
+        .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    padding:14px;
+    border-radius:14px;
+    border:none;
+    background:linear-gradient(90deg,var(--primary-color),var(--secondary-color));
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    transition:.3s;
+}
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4); }
+        .btn-secondary { background: var(--glass-bg); border: 1px solid var(--border-color); margin-top: 15px; color: #fff; }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+        
+        .back-btn { display: block; text-align: center; margin-top: 40px; color: var(--secondary-color); text-decoration: none; font-size: 14px; }
+
+
+
+   .complete-btn{
+
+    text-decoration:none;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    padding:8px 18px;
+
+    border-radius:10px;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+
+    color:#fff;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+    transition:.3s;
+
+}
+
+.complete-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 18px rgba(108,92,231,.35);
+
+}
+
+.complete-btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.complete-btn.done{
+
+    background:rgba(0,184,148,.15);
+
+    color:var(--success);
+
+    border:1px solid rgba(0,184,148,.4);
+
+}
+        
+/* ===========================
+   Progress Card
+=========================== */
+.timeline-item{
+
+    position:relative;
+
+    margin-left:55px;
+
+    margin-bottom:25px;
+
+}
+.progress-card{
+
+    margin:25px 0 35px;
+
+    padding:18px;
+
+    background:var(--glass-bg);
+
+    border:1px solid var(--border-color);
+
+    border-radius:16px;
+
+}
+
+.progress-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:12px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.progress-header span:last-child{
+
+    color:var(--secondary-color);
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:12px;
+
+    background:#26213f;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+
+    border-radius:30px;
+
+    transition:width .5s ease;
+
+}
+
+.progress-text{
+
+    margin-top:10px;
+
+    font-size:13px;
+
+    color:var(--text-muted);
+
+}
+
+.btn-new-roadmap{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:35px;
+
+    margin-bottom:12px;
+
+    text-decoration:none;
+
+}
+.step-footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-top:18px;
+
+    gap:20px;
+
+}
+
+
+
+.node-header::-webkit-details-marker{
+    display:none;
+}
+
+
+
+.step-duration{
+    display:inline-block;
+    margin-top:6px;
+    font-size:13px;
+    color:#b5b2d9;
+}
+
+
+.info-block{
+    margin:20px 0;
+}
+
+.info-block h4{
+    color:#8f94fb;
+    margin-bottom:10px;
+}
+
+.info-block ul{
+    padding-left:22px;
+}
+
+
+details .node-body{
+    padding:0 24px 20px;
+}
+
+.timeline-container{
+    margin-top:30px;
+    position:relative;
+    overflow: visible;
+}
+
+.timeline-node{
+    position:relative;
+    background:var(--glass-bg);
+    border:1px solid var(--border-color);
+    border-radius:18px;
+    overflow:visible;
+    transition:.3s;
+}
+
+.timeline-node:hover{
+    transform:translateY(-2px);
+    background:var(--glass-active);
+}
+
+.node-dot{
+
+position:absolute;
+
+left:-34px;
+
+top:30px;
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+border:4px solid #15102a;
+
+z-index:10;
+}
+
+.timeline-item.done .node-dot{
+
+    background: var(--success);
+
+    box-shadow:
+        0 0 8px rgba(0,184,148,.35);
+
+}
+.timeline-item.active-node .node-dot{
+
+    background: var(--warning);
+
+    box-shadow:
+        0 0 8px rgba(253,203,110,.35);
+
+}
+.timeline-item .node-dot{
+
+    background:#666;
+
+    box-shadow:0 0 10px rgba(0,217,165,.5);;
+}
+
+
+.timeline-item.done .node-line{
+
+    background: linear-gradient(
+        to bottom,
+       #35efc6 0%,
+        #18d5b0 45%,
+        #00b894 75%,
+        #8bcf87 88%,
+        #fdcb6e 100%
+    );
+
+    box-shadow:
+        0 0 4px rgba(0,184,148,.15),
+        0 0 10px rgba(0,184,148,.10);
+
+}
+
+.timeline-item.active-node .node-line{
+
+    background: linear-gradient(
+        to bottom,
+        #00b894 0%,
+        #8bcf87 18%,
+        #fdcb6e 55%,
+        #e9b24d 100%
+    );
+
+    box-shadow:
+        0 0 4px rgba(253,203,110,.15),
+        0 0 10px rgba(253,203,110,.10);
+
+}
+
+.timeline-item .node-line{
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,.16),
+        rgba(255,255,255,.08)
+    );
+
+    box-shadow:none;
+
+}
+
+summary{
+    list-style:none;
+    cursor:pointer;
+    padding:22px;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+.node-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header-left h3{
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.step-duration{
+    color:var(--text-muted);
+    font-size:13px;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.accordion-arrow{
+    transition:.3s;
+}
+
+details[open] .accordion-arrow{
+    transform:rotate(180deg);
+}
+
+.node-body{
+    padding:0 22px 22px;
+}
+
+.info-block{
+    margin-top:18px;
+    padding:15px;
+    border-radius:14px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.05);
+}
+
+.info-block h4{
+    margin-bottom:10px;
+    color:var(--secondary-color);
+}
+
+.info-block ul{
+    padding-left:18px;
+}
+
+.info-block li{
+    margin-bottom:8px;
+}
+
+.step-footer{
+    margin-top:25px;
+    display:flex;
+    justify-content:flex-end;
+}
+
+
+.node-line{
+    transition: 
+    background .35s ease,
+    box-shadow .35s ease;
+
+position:absolute;
+left:-27px;
+top:39px;
+
+width:5px;
+
+height:calc(100% + 25px);
+
+background:#44405d;
+
+z-index:1;
+
+}
+
+.timeline-item:last-child .node-line{
+    display:none;
+}
+
+
+.btn-success {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #218838, #1e7e34);
+    transform: translateY(-2px);
+}
+
+@keyframes fadeBody{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+
+        @media (max-width: 950px) { .generator-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .main { padding: 100px 15px 30px; } .nav-links { display: none; } }
+
+        .logo-text {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.logo-text span {
+    background: linear-gradient(90deg, var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape c1"></div>
+        <div class="shape c2"></div>
+    </div>
+    <nav>
+        <a href="{% url 'index2' %}" class="logo">
+    <img src="{% static 'image/logo.png' %}" alt="logo" width="50">
+    <h2 class="logo-text">Career<span>Prism</span></h2>
+</a>
+        <ul class="nav-links">
+            <li><a href="{% url 'career_analysis' %}">Career Analysis</a></li>
+            <li><a href="{% url 'roadmap_generator' %}" class="active">Roadmap Generator</a></li>
+            <li><a href="{% url 'portfolio_builder' %}">Portfolio Builder</a></li>
+            <li><a href="{% url 'interview_practice' %}">Interview Practice</a></li>
+        </ul>
+    </nav>
+    
+    <main class="main">
+        <div class="page-header">
+            <div class="page-icon"><i class="fa-solid fa-road"></i></div>
+            <h1>Roadmap Generator</h1>
+            <p>Input your parameters, and our AI pipeline will generate your customized engineering roadmap.</p>
+        </div>
+
+        <div class="tabs-nav">
+            <a href="{% url 'career_analysis' %}" class="tab-link">Career Analysis</a>
+            <a href="{% url 'roadmap_generator' %}" class="tab-link active">Roadmap</a>
+            <a href="{% url 'portfolio_builder' %}" class="tab-link">Portfolio</a>
+            <a href="{% url 'interview_practice' %}" class="tab-link">Interview</a>
+        </div>
+       
+        <!-- ========================= -->
+        <!-- ROADMAP RESULT -->
+        <!-- ========================= -->
+
+        {% if roadmap and not show_form %}
+        <div class="panel-card">
+            <span style="font-size:12px;color:var(--text-muted);font-weight:700;text-transform:uppercase;">Active Blueprint</span>
+            <h2 style="margin-top:8px;border:none;padding:0;">
+                {{ roadmap.title }}
+            </h2>
+            <div class="progress-card">
+                <div class="progress-header">
+                    <span>Learning Progress</span>
+                    <span>{{ percentage }}%</span>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ percentage }}%;"></div>
+                </div>
+                
+                <div class="progress-text"> {{ completed }} of {{ total }} steps completed </div>
+            </div>
+            
+            <div class="timeline-container" style="margin-top:30px;">
+                {% for step in roadmap_steps %}
+
+<div class="timeline-item
+{% if step.progress.status == 'done' %}
+done
+{% elif step.progress.status == 'progress' %}
+active-node
+{% endif %}
+">
+
+    <div class="node-dot"></div>
+
+    <div class="node-line"></div>
+
+    <details class="timeline-node"
+    {% if step.progress.status == "progress" %}
+    open
+    {% endif %}
+    >
+                    
+                    
+                    <summary class="node-header">
+                        <div class="header-left">
+                            <h3>{{ step.title }}</h3>
+                            <span class="step-duration">{{ step.duration }}</span>
+                        </div>
+
+                        <div class="header-right">
+                            {% if step.progress.status == "done" %}
+                            <span class="node-status status-done"> <i class="fa-solid fa-circle-check"></i> Completed </span>
+                            {% elif step.progress.status == "progress" %}
+                            <span class="node-status status-progress"><i class="fa-solid fa-play"></i> In Progress</span>
+                            {% else %}
+                            <span class="node-status status-upcoming"> <i class="fa-solid fa-lock"></i> Upcoming </span>
+                            {% endif %}
+                            <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+                        </div>
+                    </summary>
+
+                   <div class="node-body">
+                    <div class="info-block">
+                        <h4>🎯 Goal</h4>
+                        <p>{{ step.goal }}</p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h4>📅 Weekly Plan</h4>
+                        <ul>
+                            {% for week in step.weeks %}
+                            <li>{{ week }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h4>📚 Resources</h4>
+                        <ul>
+                            {% for resource in step.resources %}
+                            <li>{{ resource }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>💻 Practice</h4>
+                        <ul>
+                            {% for task in step.practice %}
+                            <li>{{ task }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>🚀 Mini Project</h4>
+                        <p>{{ step.mini_project }}</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h4>✅ Expected Outcome</h4>
+                        <p>{{ step.expected_outcome }}</p>
+                    </div>
+                    {% if step.progress.status == "progress" %}
+
+<div class="step-footer">
+    <a href="{% url 'complete_step' step.progress.id %}"
+       class="complete-btn">
+        <i class="fa-solid fa-check"></i>
+        Mark Completed
+    </a>
+</div>
+
+{% endif %}
+
+                </div>
+            </details>
+            </div>
+                
+        {% endfor %}
+    </div>
+    <a href="{% url 'roadmap_generator' %}?new=1" class="btn btn-new-roadmap"> <i class="fa-solid fa-plus"></i> Generate New Roadmap </a>
+    <a href="{% url 'export_roadmap_pdf' %}" class="btn btn-secondary btn-new-roadmap">
+    <i class="fa-solid fa-file-arrow-down"></i>
+    Export Architectural Plan
+</a>
+
+
+{% if percentage == 100 %}
+<a href="{% url 'download_certificate' %}" class="btn btn-success">
+    <i class="fa-solid fa-award"></i>
+    Download Certificate
+</a>
+{% endif %}
+</div>
+{% else %}
+
+<!-- ========================= -->
+<!-- INPUT FORM -->
+<!-- ========================= -->
+
+<div class="panel-card">
+
+<h2>
+<i class="fa-solid fa-sliders"></i>
+Generation Parameters
+</h2>
+
+<form action="{% url 'roadmap_generator' %}" method="POST">
+
+{% csrf_token %}
+
+<!-- KEEP ALL YOUR EXISTING INPUTS HERE -->
+
+<!-- Target Role -->
+<!-- Skills -->
+<!-- Current Level -->
+<!-- Study Hours -->
+<!-- Learning Style -->
+<!-- Timeline Slider -->
+<div class="form-group">
+                        <label for="target-role">Target Role / Profession</label>
+                        <input type="text" id="target-role" name="target_role" placeholder="e.g. Data Scientist" value="{{ target_role }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Skills You Already Have</label>
+                        <input type="text" id="skill-input" placeholder="Type a skill and press Enter... Like Python, SQL" autocomplete="off">
+                        <div id="skill-list"></div>
+                        <input type="hidden" id="skills-hidden" name="current_skills" >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current-level">Current Competency Base</label>
+                        <select id="current-level" name="current_level">
+                            <option value="" selected disabled>Select Competency</option>
+                            <option value="beginner" >Absolute Beginner (No Experience)</option>
+                            <option value="intermediate">Intermediate (Tech Foundation)</option>
+                            <option value="switcher">Career Switcher (Non-tech)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="study-hours">Weekly Time Commitment</label>
+                        <select id="study-hours" name="study_hours">
+                            <option value="" selected disabled>Select Weekly Time</option>
+                            <option value="light">Hobbies Pace (3-5 Hours/week)</option>
+                            <option value="medium" >Part-Time Study (10-20 Hours/week)</option>
+                            <option value="intensive">Bootcamp Style (30-40 Hours/week)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="learning-pref">Preferred Content Style</label>
+                        <select id="learning-pref" name="learning_style">
+                            <option value="" selected disabled>Select Preferrence</option>
+                            <option value="practical" >Project-First Focus</option>
+                            <option value="theoretical">Deep Theory & Textbooks</option>
+                            <option value="hybrid">Video Courses & Challenges</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Target Timeline Limit</label>
+                        <div class="slider-wrapper">
+                            <div class="slider-info">
+                                <span>Duration</span>
+                                <span id="slider-output" style="color: var(--secondary-color);">12 Months</span>
+                            </div>
+                            <input type="range" name="months_timeline" min="3" max="24" value="12" oninput="document.getElementById('slider-output').innerText = this.value + ' Months'">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn"><i class="fa-solid fa-bolt"></i> Generate Trajectory</button>
+                </form>
+            </div>
+
+{% endif %}
+<a href="{% url 'index2' %}" class="back-btn">← Back to Home</a>
+</main>
+<script>
+const input = document.getElementById("skill-input");
+const list = document.getElementById("skill-list");
+const hidden = document.getElementById("skills-hidden");
+
+let skills = [];
+
+input.addEventListener("keydown", function(e){
+
+    if(e.key==="Enter"){
+
+        e.preventDefault();
+
+        const skill=input.value.trim();
+
+        if(skill==="" || skills.includes(skill))
+            return;
+
+        skills.push(skill);
+
+        updateSkills();
+
+        input.value="";
+    }
+
+});
+
+function updateSkills(){
+
+    list.innerHTML="";
+
+    skills.forEach((skill,index)=>{
+
+        const tag=document.createElement("div");
+
+        tag.className="skill-tag";
+
+        tag.innerHTML=`
+            ${skill}
+            <span data-index="${index}">&times;</span>
+        `;
+
+        list.appendChild(tag);
+
+    });
+
+    hidden.value=skills.join(",");
+
+}
+
+list.addEventListener("click",function(e){
+
+    if(e.target.tagName==="SPAN"){
+
+        const index=e.target.dataset.index;
+
+        skills.splice(index,1);
+
+        updateSkills();
+
+    }
+
+});
+</script>
+
+
+</body>
+</html>

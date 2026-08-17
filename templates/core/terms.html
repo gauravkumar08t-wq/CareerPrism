@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - CareerPrism</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e54c8;
+            --secondary-color: #8f94fb;
+            --bg-gradient: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-color: #ffffff;
+            --text-muted: #aaa;
+            --border-color: rgba(255, 255, 255, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-gradient); min-height: 100vh; padding: 40px 20px; color: var(--text-color); }
+        
+        .container { max-width: 800px; margin: 0 auto; background: var(--glass-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 40px; }
+        
+        .header { text-align: center; margin-bottom: 40px; }
+        .header i { font-size: 40px; color: var(--secondary-color); margin-bottom: 15px; }
+        .header h1 { font-size: 32px; margin-bottom: 10px; }
+        .header p { color: var(--text-muted); font-size: 14px; }
+        
+        .content h2 { font-size: 20px; margin: 30px 0 15px; color: var(--secondary-color); }
+        .content h2:first-child { margin-top: 0; }
+        .content p { color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-bottom: 15px; }
+        .content ul { margin-left: 20px; margin-bottom: 15px; }
+        .content li { color: var(--text-muted); font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
+        
+        .back-link { display: inline-block; margin-top: 30px; color: var(--secondary-color); text-decoration: none; font-size: 14px; }
+        .back-link:hover { text-decoration: underline; }
+        .back-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px; background: linear-gradient(90deg, #4e54c8, #8f94fb); color: #fff; text-decoration: none; border-radius: 30px; font-size: 14px; font-weight: 600; transition: 0.3s ease;}
+        .back-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4); }
+        .back-btn-container { text-align: center; margin-top: 40px; margin-bottom: 20px; }
+        footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <i class="fa-solid fa-file-contract"></i>
+            <h1>Terms of Service</h1>
+            <p>Last updated: June 2026</p>
+        </div>
+        
+        <div class="content">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing and using CareerPrism, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by these terms, please do not use this service.</p>
+            
+            <h2>2. Description of Service</h2>
+            <p>CareerPrism provides AI-powered career guidance services including but not limited to:</p>
+            <ul>
+                <li>Career analysis and recommendations</li>
+                <li>Personalized roadmap generation</li>
+                <li>Portfolio building tools</li>
+                <li>Interview practice sessions</li>
+                <li>Progress tracking and analytics</li>
+            </ul>
+            
+            <h2>3. User Responsibilities</h2>
+            <p>As a user of CareerPrism, you agree to:</p>
+            <ul>
+                <li>Provide accurate and truthful information</li>
+                <li>Maintain the security of your account</li>
+                <li>Not misuse or attempt to hack the system</li>
+                <li>Use the service for lawful purposes only</li>
+            </ul>
+            
+            <h2>4. Intellectual Property</h2>
+            <p>All content, features, and functionality of CareerPrism are owned by us and are protected by international copyright, trademark, and other intellectual property laws.</p>
+            
+            <h2>5. Limitation of Liability</h2>
+            <p>CareerAI provides career guidance based on AI analysis. We do not guarantee employment or specific career outcomes. Users are responsible for their own career decisions.</p>
+            
+            <h2>6. Changes to Terms</h2>
+            <p>We reserve the right to modify these terms at any time. Continued use of CareerAI after changes constitutes acceptance of new terms.</p>
+            
+            <h2>7. Contact Us</h2>
+            <p>If you have any questions about these Terms of Service, please contact us at careerPrism@gmail.com</p>
+        </div>
+        
+        <a href="javascript:history.back()" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back </a>
+         <!-- Back to Home Button -->
+<div class="back-btn-container">
+    {% if user.is_authenticated %}
+        <a href="{% url 'index2' %}" class="back-btn">
+    {% else %}
+        <a href="{% url 'index' %}" class="back-btn">
+    {% endif %}
+        <i class="fa-solid fa-house"></i>
+        Go Back
+    </a>
+</div>
+        
+        <footer>
+            <p>&copy; 2026 CareerPrism. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

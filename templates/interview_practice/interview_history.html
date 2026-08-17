@@ -1,0 +1,457 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Interview History - CareerPrism</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+    --primary-color:#6c5ce7;
+    --secondary-color:#a29bfe;
+    --bg-gradient:linear-gradient(135deg,#0f0c20,#15102a);
+    --glass-bg:rgba(255,255,255,.03);
+    --border-color:rgba(255,255,255,.08);
+    --text:#fff;
+    --muted:#9d9ab5;
+    --success:#00b894;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+
+    background:var(--bg-gradient);
+    color:white;
+    min-height:100vh;
+
+}
+
+nav{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+
+    background:#141125;
+
+    border-bottom:1px solid var(--border-color);
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.container{
+
+    width:90%;
+
+    max-width:1100px;
+
+    margin:50px auto;
+
+}
+
+.page-title{
+
+    text-align:center;
+
+    margin-bottom:40px;
+
+}
+
+.page-title h1{
+
+    font-size:36px;
+
+}
+
+.page-title p{
+
+    color:var(--muted);
+
+    margin-top:8px;
+
+}
+
+.history-card{
+
+    background:var(--glass-bg);
+
+    border:1px solid var(--border-color);
+
+    border-radius:22px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    backdrop-filter:blur(20px);
+
+    transition:.3s;
+
+}
+
+.history-card:hover{
+
+    transform:translateY(-4px);
+
+    border-color:var(--primary-color);
+
+}
+
+.card-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.role{
+
+    font-size:22px;
+
+    font-weight:600;
+
+}
+
+.badge{
+
+    background:rgba(108,92,231,.15);
+
+    color:#b4abff;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+}
+
+.info-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+
+    margin:20px 0;
+
+}
+
+.info{
+
+    background:rgba(255,255,255,.04);
+
+    padding:18px;
+
+    border-radius:14px;
+
+    text-align:center;
+
+}
+
+.info h3{
+
+    color:#a29bfe;
+
+    font-size:14px;
+
+    margin-bottom:8px;
+
+}
+
+.info p{
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+.view-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    background:linear-gradient(90deg,#6c5ce7,#8d80ff);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.empty{
+
+    text-align:center;
+
+    padding:80px;
+
+    background:var(--glass-bg);
+
+    border-radius:20px;
+
+    border:1px solid var(--border-color);
+
+}
+
+.empty i{
+
+    font-size:60px;
+
+    color:#6c5ce7;
+
+    margin-bottom:20px;
+
+}
+
+.empty h2{
+
+    margin-bottom:10px;
+
+}
+
+.empty p{
+
+    color:var(--muted);
+
+}
+
+@media(max-width:900px){
+
+.info-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:600px){
+
+.info-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.card-top{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}}
+.logo-text {
+    font-size: 30px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.logo-text span {
+    background: linear-gradient(90deg, var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+ <a href="{% url 'index2' %}" class="logo">
+    <img src="{% static 'image/logo.png' %}" alt="logo" width="50">
+    <h2 class="logo-text">Career<span>Prism</span></h2>
+</a>
+
+</nav>
+
+<div class="container">
+
+<div class="page-title">
+
+<h1>Interview History</h1>
+
+<p>Your previous AI interview sessions.</p>
+
+</div>
+
+{% if sessions %}
+
+{% for session in sessions %}
+
+<div class="history-card">
+
+<div class="card-top">
+
+<div>
+
+<div class="role">
+
+{{ session.role }}
+
+</div>
+<div style="margin-top:6px;color:#a29bfe;font-size:15px;">
+    <i class="fa-solid fa-building"></i>
+    {{ session.company }}
+</div>
+</div>
+
+<div class="badge">
+
+{{ session.difficulty }}
+
+</div>
+
+</div>
+
+<div class="info-grid">
+
+<div class="info">
+
+<h3>Date</h3>
+
+<p>
+
+{{ session.started_at|date:"d M Y" }}
+
+</p>
+
+</div>
+
+<div class="info">
+
+<h3>Questions</h3>
+
+<p>
+
+{{ session.answers.count }}
+
+</p>
+
+</div>
+
+<div class="info">
+
+<h3>Completed</h3>
+
+<p>
+
+{% if session.completed %}
+
+Yes
+
+{% else %}
+
+No
+
+{% endif %}
+
+</p>
+
+</div>
+
+<div class="info">
+
+<h3>Average Score</h3>
+
+<p>
+
+{{ session.final_score }}/10
+
+</p>
+
+</div>
+
+</div>
+
+<a href="{% url 'interview_history_detail' session.id %}"
+
+class="view-btn">
+
+<i class="fa-solid fa-eye"></i>
+
+View Details
+
+</a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<i class="fa-solid fa-clock-rotate-left"></i>
+
+<h2>No Interview History</h2>
+
+<p>
+
+You haven't completed any interviews yet.
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html> 
